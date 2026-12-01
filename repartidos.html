@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Repartidos y Guías de Física</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: rgba(29, 78, 216, 0.10);
+      --tag-teorico-bg: #dbeafe;
+      --tag-teorico-fg: #1e40af;
+      --tag-practico-bg: #fef3c7;
+      --tag-practico-fg: #92400e;
+      --tag-lab-bg: #dcfce7;
+      --tag-lab-fg: #166534;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #273549;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --tag-teorico-bg: rgba(59, 130, 246, 0.20);
+      --tag-teorico-fg: #93c5fd;
+      --tag-practico-bg: rgba(245, 158, 11, 0.20);
+      --tag-practico-fg: #fcd34d;
+      --tag-lab-bg: rgba(16, 185, 129, 0.20);
+      --tag-lab-fg: #6ee7b7;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    header h1 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-2);
+      border-color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .bloques-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 720px) {
+      .bloques-nav {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .bloque-tab {
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      box-shadow: var(--shadow);
+    }
+
+    .bloque-tab:hover {
+      border-color: var(--accent);
+    }
+
+    .bloque-tab.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .bloque-tab-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bloque-tab-title {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .bloque-tab.active .bloque-tab-title {
+      color: var(--accent);
+    }
+
+    .bloque-count {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .bloque-tab-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .pill {
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .search-input {
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      min-width: 230px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .tema {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .badge-teórico { background: var(--tag-teorico-bg); color: var(--tag-teorico-fg); }
+    .badge-práctico { background: var(--tag-practico-bg); color: var(--tag-practico-fg); }
+    .badge-laboratorio { background: var(--tag-lab-bg); color: var(--tag-lab-fg); }
+
+    .card h2 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      font-size: 0.89rem;
+      color: var(--muted);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .card-actions .btn {
+      flex: 1;
+      padding: 7px 10px;
+      font-size: 0.84rem;
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      color: var(--muted);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 920px;
+      height: 86vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .modal-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .modal-title {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .modal-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .modal-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .modal-body {
+      flex: 1;
+      background: var(--surface-2);
+      overflow: auto;
+    }
+
+    .modal-body iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    .demo-sheet {
+      max-width: 680px;
+      margin: 28px auto;
+      background: #ffffff;
+      color: #111827;
+      padding: 36px 40px;
+      border-radius: 6px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      font-family: "Liberation Serif", Georgia, "Times New Roman", serif;
+    }
+
+    .demo-sheet .meta {
+      font-family: system-ui, sans-serif;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #4b5563;
+      border-bottom: 1px solid #d1d5db;
+      padding-bottom: 8px;
+      margin-bottom: 18px;
+    }
+
+    .demo-sheet h3 {
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+    }
+
+    .demo-sheet p {
+      font-size: 1rem;
+      margin-bottom: 12px;
+      color: #1f2937;
+    }
+
+    .demo-note {
+      font-family: system-ui, sans-serif;
+      font-size: 0.84rem;
+      background: #eff6ff;
+      color: #1e3a8a;
+      border-left: 4px solid #2563eb;
+      padding: 10px 14px;
+      border-radius: 4px;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Repartidos y Guías de Física</h1>
+        <p>Materiales compilados en LaTeX alojados en Google Drive, organizados por gran bloque temático.</p>
+      </div>
+      <div class="header-actions">
+        <a class="btn" href="index.html">← Simuladores</a>
+        <button class="btn" id="themeToggle" type="button">Modo oscuro</button>
+      </div>
+    </header>
+
+    <nav class="bloques-nav" aria-label="Bloques temáticos principales">
+      <button class="bloque-tab active" data-bloque="Mecánica" type="button">
+        <div class="bloque-tab-top">
+          <span class="bloque-tab-title">1. Mecánica</span>
+          <span class="bloque-count" id="count-Mecánica">0</span>
+        </div>
+        <div class="bloque-tab-sub">Cinemática, Dinámica, Trabajo y Energía</div>
+      </button>
+
+      <button class="bloque-tab" data-bloque="Electromagnetismo" type="button">
+        <div class="bloque-tab-top">
+          <span class="bloque-tab-title">2. Electromagnetismo</span>
+          <span class="bloque-count" id="count-Electromagnetismo">0</span>
+        </div>
+        <div class="bloque-tab-sub">Electrostática, Circuitos, Campos e Inducción</div>
+      </button>
+
+      <button class="bloque-tab" data-bloque="Moderna" type="button">
+        <div class="bloque-tab-top">
+          <span class="bloque-tab-title">3. Física Moderna</span>
+          <span class="bloque-count" id="count-Moderna">0</span>
+        </div>
+        <div class="bloque-tab-sub">Cuántica, Fotón, Espectros y Nuclear</div>
+      </button>
+    </nav>
+
+    <section class="toolbar" aria-label="Filtros del bloque">
+      <div class="filter-group" id="tipoFilters">
+        <span class="filter-label">Tipo:</span>
+        <button class="pill active" data-tipo="Todos" type="button">Todos</button>
+        <button class="pill" data-tipo="Teórico" type="button">Teórico</button>
+        <button class="pill" data-tipo="Práctico" type="button">Práctico</button>
+        <button class="pill" data-tipo="Laboratorio" type="button">Laboratorio</button>
+      </div>
+
+      <input
+        class="search-input"
+        id="searchInput"
+        type="search"
+        placeholder="Buscar tema o concepto..."
+        aria-label="Buscar repartido"
+      />
+    </section>
+
+    <main class="grid" id="catalogGrid"></main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title" id="modalTitle">Título del repartido</div>
+          <div class="modal-sub" id="modalSub">Bloque · Tipo</div>
+        </div>
+        <div class="modal-controls">
+          <a class="btn btn-primary" id="modalDownload" href="#" download>Descargar PDF</a>
+          <a class="btn" id="modalExternal" href="#" target="_blank" rel="noopener">Abrir en Drive</a>
+          <button class="btn" id="modalClose" type="button">Cerrar ✕</button>
+        </div>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // Reemplaza cada `driveId` con el ID real del archivo PDF en tu Google Drive.
+    // Ejemplo de enlace en Drive: https://drive.google.com/file/d/ID_AQUI/view?usp=sharing
+    const REPARTIDOS = [
+      // --- MECÁNICA ---
+      {
+        id: "mec-01",
+        bloque: "Mecánica",
+        tema: "Cinemática",
+        tipo: "Teórico",
+        titulo: "Vectores, posición, desplazamiento y velocidad",
+        resumen: "Representación vectorial, diferencia entre dirección y sentido, y gráficos en función del tiempo.",
+        driveId: ""
+      },
+      {
+        id: "mec-02",
+        bloque: "Mecánica",
+        tema: "Dinámica",
+        tipo: "Práctico",
+        titulo: "Leyes de Newton y diagramas de cuerpo libre",
+        resumen: "Problemas de equilibrio, plano inclinado y sistemas acoplados expresados en Newton.",
+        driveId: ""
+      },
+      {
+        id: "mec-03",
+        bloque: "Mecánica",
+        tema: "Trabajo y Energía",
+        tipo: "Laboratorio",
+        titulo: "Conservación de la energía mecánica en caída libre",
+        resumen: "Guía experimental para registrar alturas y tiempos y analizar transformaciones energéticas.",
+        driveId: ""
+      },
+
+      // --- ELECTROMAGNETISMO ---
+      {
+        id: "em-01",
+        bloque: "Electromagnetismo",
+        tema: "Electrostática",
+        tipo: "Teórico",
+        titulo: "Carga eléctrica, ley de Coulomb y campo eléctrico",
+        resumen: "Interacción entre cargas puntuales, líneas de campo y potencial eléctrico en Volt.",
+        driveId: ""
+      },
+      {
+        id: "em-02",
+        bloque: "Electromagnetismo",
+        tema: "Inducción Electromagnética",
+        tipo: "Laboratorio",
+        titulo: "Flujo magnético y ley de Faraday-Lenz con espira",
+        resumen: "Actividad vinculada al simulador de espira e imán para analizar variación de flujo y FEM inducida.",
+        driveId: ""
+      },
+      {
+        id: "em-03",
+        bloque: "Electromagnetismo",
+        tema: "Circuitos de Corriente Continua",
+        tipo: "Práctico",
+        titulo: "Ley de Ohm, asociaciones y balance energético",
+        resumen: "Resolución de redes resistivas simples, lectura de tensión e intensidad y potencia disipada.",
+        driveId: ""
+      },
+
+      // --- FÍSICA MODERNA ---
+      {
+        id: "mod-01",
+        bloque: "Moderna",
+        tema: "Cuantización de la Energía",
+        tipo: "Teórico",
+        titulo: "Radiación térmica, hipótesis de Planck y fotones",
+        resumen: "Límites de la física clásica, energía del fotón en Joule y electronvolt y espectro electromagnético.",
+        driveId: ""
+      },
+      {
+        id: "mod-02",
+        bloque: "Moderna",
+        tema: "Efecto Fotoeléctrico",
+        tipo: "Práctico",
+        titulo: "Función trabajo, frecuencia umbral y potencial de frenado",
+        resumen: "Ejercicios de interpretación gráfica y cálculo energético a partir de longitudes de onda.",
+        driveId: ""
+      },
+      {
+        id: "mod-03",
+        bloque: "Moderna",
+        tema: "Física Nuclear",
+        tipo: "Teórico",
+        titulo: "Isótopos, decaimiento radiactivo y actividad",
+        resumen: "Estabilidad nuclear, emisiones alfa, beta y gamma, período de semidesintegración y Becquerel.",
+        driveId: ""
+      }
+    ];
+
+    let estado = {
+      bloque: "Mecánica",
+      tipo: "Todos",
+      busqueda: ""
+    };
+
+    const catalogGrid = document.getElementById("catalogGrid");
+    const searchInput = document.getElementById("searchInput");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalSub = document.getElementById("modalSub");
+    const modalBody = document.getElementById("modalBody");
+    const modalDownload = document.getElementById("modalDownload");
+    const modalExternal = document.getElementById("modalExternal");
+
+    function urlPreviewDrive(driveId) {
+      return `https://drive.google.com/file/d/${encodeURIComponent(driveId)}/preview`;
+    }
+
+    function urlVistaDrive(driveId) {
+      return `https://drive.google.com/file/d/${encodeURIComponent(driveId)}/view`;
+    }
+
+    function urlDescargaDrive(driveId) {
+      return `https://drive.google.com/uc?export=download&id=${encodeURIComponent(driveId)}`;
+    }
+
+    function actualizarContadoresBloques() {
+      ["Mecánica", "Electromagnetismo", "Moderna"].forEach((b) => {
+        const total = REPARTIDOS.filter((r) => r.bloque === b).length;
+        const el = document.getElementById(`count-${b}`);
+        if (el) el.textContent = total;
+      });
+    }
+
+    function renderCatalogo() {
+      const q = estado.busqueda.trim().toLowerCase();
+
+      const filtrados = REPARTIDOS.filter((item) => {
+        const matchBloque = item.bloque === estado.bloque;
+        const matchTipo = estado.tipo === "Todos" || item.tipo === estado.tipo;
+        const matchTexto =
+          !q ||
+          item.titulo.toLowerCase().includes(q) ||
+          item.tema.toLowerCase().includes(q) ||
+          item.resumen.toLowerCase().includes(q);
+        return matchBloque && matchTipo && matchTexto;
+      });
+
+      if (filtrados.length === 0) {
+        catalogGrid.innerHTML = `<div class="empty">No hay repartidos que coincidan con el filtro en este bloque.</div>`;
+        return;
+      }
+
+      catalogGrid.innerHTML = filtrados
+        .map((item) => {
+          const badgeClass = `badge-${item.tipo.toLowerCase()}`;
+          const linkDrive = item.driveId
+            ? `<a class="btn" href="${urlVistaDrive(item.driveId)}" target="_blank" rel="noopener">Drive</a>`
+            : `<button class="btn" type="button" onclick="abrirModal('${item.id}')" title="Sin ID de Drive configurado aún">Sin ID</button>`;
+
+          return `
+            <article class="card">
+              <div>
+                <div class="card-top">
+                  <span class="tema">${item.tema}</span>
+                  <span class="badge ${badgeClass}">${item.tipo}</span>
+                </div>
+                <h2>${item.titulo}</h2>
+                <p>${item.resumen}</p>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-primary" type="button" onclick="abrirModal('${item.id}')">Ver aquí</button>
+                ${linkDrive}
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function abrirModal(id) {
+      const item = REPARTIDOS.find((r) => r.id === id);
+      if (!item) return;
+
+      modalTitle.textContent = item.titulo;
+      modalSub.textContent = `${item.bloque} · ${item.tema} · ${item.tipo}`;
+
+      if (item.driveId) {
+        modalDownload.href = urlDescargaDrive(item.driveId);
+        modalDownload.style.pointerEvents = "auto";
+        modalDownload.style.opacity = "1";
+
+        modalExternal.href = urlVistaDrive(item.driveId);
+        modalExternal.style.pointerEvents = "auto";
+        modalExternal.style.opacity = "1";
+
+        modalBody.innerHTML = `<iframe src="${urlPreviewDrive(item.driveId)}" title="${item.titulo}"></iframe>`;
+      } else {
+        modalDownload.removeAttribute("href");
+        modalDownload.style.pointerEvents = "none";
+        modalDownload.style.opacity = "0.5";
+
+        modalExternal.removeAttribute("href");
+        modalExternal.style.pointerEvents = "none";
+        modalExternal.style.opacity = "0.5";
+
+        modalBody.innerHTML = `
+          <div class="demo-sheet">
+            <div class="meta">${item.bloque} — ${item.tema} (${item.tipo})</div>
+            <h3>${item.titulo}</h3>
+            <p>${item.resumen}</p>
+            <div class="demo-note">
+              <strong>Cómo enlazar este PDF:</strong> sube el archivo compilado en LaTeX a tu Google Drive, copia su ID desde el enlace compartido y escríbelo en <code>driveId: "TU_ID"</code> dentro del arreglo <code>REPARTIDOS</code>.
+            </div>
+          </div>
+        `;
+      }
+
+      modalBackdrop.classList.add("open");
+    }
+
+    function cerrarModal() {
+      modalBackdrop.classList.remove("open");
+      modalBody.innerHTML = "";
+    }
+
+    document.querySelectorAll(".bloque-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".bloque-tab").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        estado.bloque = btn.dataset.bloque;
+        renderCatalogo();
+      });
+    });
+
+    document.querySelectorAll("#tipoFilters .pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#tipoFilters .pill").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        estado.tipo = btn.dataset.tipo;
+        renderCatalogo();
+      });
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      estado.busqueda = e.target.value;
+      renderCatalogo();
+    });
+
+    document.getElementById("modalClose").addEventListener("click", cerrarModal);
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) cerrarModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modalBackdrop.classList.contains("open")) cerrarModal();
+    });
+
+    const themeToggle = document.getElementById("themeToggle");
+    themeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      const esOscuro = document.body.classList.contains("dark");
+      themeToggle.textContent = esOscuro ? "Modo claro" : "Modo oscuro";
+    });
+
+    actualizarContadoresBloques();
+    renderCatalogo();
+  </script>
+</body>
+</html>
