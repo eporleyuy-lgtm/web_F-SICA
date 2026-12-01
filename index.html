@@ -349,20 +349,23 @@
   </div>
 
   <main>
-    <!-- Filtro rápido por tipo de recurso -->
+    <!-- Filtro rápido por tipo de recurso y acceso al catálogo de PDF -->
     <div class="filtros">
       <span>Mostrar:</span>
       <button class="filtro-btn activo" onclick="filtrarRecursos(this, 'todos')">Todos</button>
       <button class="filtro-btn" onclick="filtrarRecursos(this, 'sim')">Simuladores</button>
       <button class="filtro-btn" onclick="filtrarRecursos(this, 'pdf')">Repartidos</button>
       <button class="filtro-btn" onclick="filtrarRecursos(this, 'lab')">Prácticas</button>
+      <a href="repartidos.html?bloque=Mec%C3%A1nica" id="enlace-repartidos" class="btn" style="margin-left: auto; padding: 0.35rem 0.85rem; font-size: 0.82rem;">
+        Catálogo de PDF y ejercicios →
+      </a>
     </div>
 
     <!-- ==========================================
          PESTAÑA 1: MECÁNICA
          ========================================== -->
     <section id="tab-mecanica" class="panel activo">
-      
+
       <h2 class="unidad-titulo">1. Cinemática</h2>
       <div class="grid">
         <article class="card" data-tipo="sim">
@@ -392,7 +395,7 @@
             <h3>Leyes de Newton y diagramas de cuerpo libre</h3>
             <p>Identificación de fuerzas, distinción entre dirección y sentido, y resolución de sistemas vinculados.</p>
           </div>
-          <a href="#" target="_blank" class="btn">Próximamente →</a>
+          <a href="repartidos.html?bloque=Mec%C3%A1nica" class="btn">Ver en catálogo →</a>
         </article>
 
         <article class="card" data-tipo="lab">
@@ -401,7 +404,7 @@
             <h3>Determinación experimental de la aceleración gravitatoria</h3>
             <p>Protocolo de laboratorio y tratamiento de incertidumbres en mediciones de tiempo.</p>
           </div>
-          <a href="#" target="_blank" class="btn">Próximamente →</a>
+          <a href="repartidos.html?bloque=Mec%C3%A1nica" class="btn">Ver en catálogo →</a>
         </article>
       </div>
 
@@ -625,7 +628,7 @@
             <h3>Cuantización de la energía y Efecto Fotoeléctrico</h3>
             <p>Hipótesis de Planck, modelo fotónico de Einstein y espectros atómicos.</p>
           </div>
-          <a href="#" target="_blank" class="btn">Próximamente →</a>
+          <a href="repartidos.html?bloque=Moderna" class="btn">Ver en catálogo →</a>
         </article>
       </div>
 
@@ -637,7 +640,7 @@
             <h3>Postulados de la Relatividad Especial</h3>
             <p>Dilatación del tiempo, contracción de la longitud y equivalencia masa-energía.</p>
           </div>
-          <a href="#" target="_blank" class="btn">Próximamente →</a>
+          <a href="repartidos.html?bloque=Moderna" class="btn">Ver en catálogo →</a>
         </article>
       </div>
 
@@ -657,6 +660,15 @@
           </div>
           <a href="https://eporleyuy-lgtm.github.io/Uso_Calculadora_Cient-fica/" target="_blank" class="btn btn-primario">Abrir tutorial →</a>
         </article>
+
+        <article class="card" data-tipo="pdf">
+          <div>
+            <span class="etiqueta tag-pdf">Biblioteca PDF</span>
+            <h3>Repartidos y Guías de Ejercicios</h3>
+            <p>Acceso centralizado a todos los PDF compilados en LaTeX, filtrables por bloque, tipo y tema.</p>
+          </div>
+          <a href="repartidos.html" class="btn">Abrir catálogo →</a>
+        </article>
       </div>
     </section>
   </main>
@@ -672,6 +684,16 @@
 
       document.getElementById(idPanel).classList.add('activo');
       boton.classList.add('activo');
+
+      const mapaBloques = {
+        'tab-mecanica': 'Mecánica',
+        'tab-electro': 'Electromagnetismo',
+        'tab-moderna': 'Moderna'
+      };
+      const enlaceRep = document.getElementById('enlace-repartidos');
+      if (enlaceRep && mapaBloques[idPanel]) {
+        enlaceRep.href = `repartidos.html?bloque=${encodeURIComponent(mapaBloques[idPanel])}`;
+      }
 
       reiniciarFiltros();
     }
