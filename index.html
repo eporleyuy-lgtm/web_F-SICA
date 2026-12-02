@@ -765,6 +765,21 @@
   </footer>
 
   <script>
+    const themeToggle = document.getElementById('themeToggle');
+
+    function aplicarTema(oscuro) {
+      document.body.classList.toggle('dark', oscuro);
+      if (themeToggle) {
+        themeToggle.textContent = oscuro ? 'Modo claro' : 'Modo oscuro';
+      }
+    }
+
+    function alternarTema() {
+      const seraOscuro = !document.body.classList.contains('dark');
+      localStorage.setItem('temaFisica', seraOscuro ? 'dark' : 'light');
+      aplicarTema(seraOscuro);
+    }
+
     function abrirTab(boton, idPanel) {
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('activo'));
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('activo'));
@@ -809,14 +824,7 @@
       document.querySelectorAll('.card').forEach(c => c.classList.remove('oculta'));
     }
 
-    function alternarTema() {
-      document.body.classList.toggle('dark');
-      const esOscuro = document.body.classList.contains('dark');
-      const btn = document.getElementById('themeToggle');
-      if (btn) {
-        btn.textContent = esOscuro ? 'Modo claro' : 'Modo oscuro';
-      }
-    }
+    aplicarTema(localStorage.getItem('temaFisica') === 'dark');
   </script>
 
 </body>
