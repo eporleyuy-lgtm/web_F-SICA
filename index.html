@@ -16,9 +16,46 @@
       --text-main: #0f172a;
       --text-muted: #475569;
       --border: #e2e8f0;
+      --btn-border: #bae6fd;
+      --card-hover-border: #cbd5e1;
       --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
       --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -6px rgba(15, 23, 42, 0.05);
       --radius: 14px;
+
+      --tag-sim-bg: #e0f2fe;
+      --tag-sim-fg: #0369a1;
+      --tag-rep-bg: #fef3c7;
+      --tag-rep-fg: #92400e;
+      --tag-lab-bg: #dcfce7;
+      --tag-lab-fg: #166534;
+      --tag-act-bg: #f3e8ff;
+      --tag-act-fg: #6b21a8;
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --primary: #38bdf8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #273549;
+      --btn-border: #334155;
+      --card-hover-border: #475569;
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.45);
+
+      --tag-sim-bg: rgba(56, 189, 248, 0.18);
+      --tag-sim-fg: #7dd3fc;
+      --tag-rep-bg: rgba(245, 158, 11, 0.20);
+      --tag-rep-fg: #fcd34d;
+      --tag-lab-bg: rgba(16, 185, 129, 0.20);
+      --tag-lab-fg: #6ee7b7;
+      --tag-act-bg: rgba(168, 85, 247, 0.20);
+      --tag-act-fg: #d8b4fe;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -29,6 +66,7 @@
       color: var(--text-main);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     /* Cabecera */
@@ -48,6 +86,34 @@
       background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
       background-size: 22px 22px;
       pointer-events: none;
+    }
+
+    .header-top-bar {
+      position: relative;
+      max-width: 960px;
+      margin: 0 auto 0.5rem;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(15, 23, 42, 0.55);
+      color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .theme-btn:hover {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: #7dd3fc;
     }
 
     .header-content {
@@ -133,8 +199,12 @@
 
     .tab-btn.activo {
       background: var(--accent);
+      color: #0b1120;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+    }
+
+    body:not(.dark) .tab-btn.activo {
       color: #ffffff;
-      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28);
     }
 
     /* Contenedor principal */
@@ -178,9 +248,13 @@
     }
 
     .filtro-btn.activo {
-      background: var(--primary);
-      border-color: var(--primary);
+      background: var(--accent);
+      border-color: var(--accent);
       color: #ffffff;
+    }
+
+    body.dark .filtro-btn.activo {
+      color: #0b1120;
     }
 
     /* Paneles */
@@ -243,7 +317,7 @@
     .card:hover {
       transform: translateY(-3px);
       box-shadow: var(--shadow-md);
-      border-color: #cbd5e1;
+      border-color: var(--card-hover-border);
     }
 
     .card.oculta { display: none; }
@@ -261,10 +335,10 @@
       width: fit-content;
     }
 
-    .tag-sim { background: #e0f2fe; color: #0369a1; }
-    .tag-pdf { background: #fef2f2; color: #b91c1c; }
-    .tag-lab { background: #ecfdf5; color: #047857; }
-    .tag-tool { background: #f3e8ff; color: #6b21a8; }
+    .tag-sim { background: var(--tag-sim-bg); color: var(--tag-sim-fg); }
+    .tag-repartido { background: var(--tag-rep-bg); color: var(--tag-rep-fg); }
+    .tag-lab { background: var(--tag-lab-bg); color: var(--tag-lab-fg); }
+    .tag-actividad { background: var(--tag-act-bg); color: var(--tag-act-fg); }
 
     .card h3 {
       font-size: 1.06rem;
@@ -286,7 +360,7 @@
       gap: 0.4rem;
       background: var(--surface-alt);
       color: var(--accent);
-      border: 1px solid #bae6fd;
+      border: 1px solid var(--btn-border);
       text-decoration: none;
       padding: 0.6rem 1rem;
       border-radius: 10px;
@@ -302,15 +376,24 @@
       border-color: var(--accent);
     }
 
+    body.dark .btn:hover {
+      color: #0b1120;
+    }
+
     .btn-primario {
       background: var(--accent);
       color: #ffffff;
       border-color: var(--accent);
     }
 
+    body.dark .btn-primario {
+      color: #0b1120;
+    }
+
     .btn-primario:hover {
       background: var(--accent-hover);
       border-color: var(--accent-hover);
+      color: #ffffff;
     }
 
     /* Sección transversal de herramientas */
@@ -332,11 +415,14 @@
 <body>
 
   <header>
+    <div class="header-top-bar">
+      <button class="theme-btn" id="themeToggle" type="button" onclick="alternarTema()">Modo oscuro</button>
+    </div>
     <div class="header-content">
       <span class="badge-header">Recursos de Física</span>
       <h1>Simuladores y Material de Estudio</h1>
       <p class="docente-nombre">Prof. Ernesto Medeiros</p>
-      <p class="header-desc">Simulaciones interactivas, repartidos teóricos y guías experimentales organizados por área.</p>
+      <p class="header-desc">Simulaciones interactivas, repartidos, actividades y laboratorios organizados por bloque temático.</p>
     </div>
   </header>
 
@@ -354,10 +440,11 @@
       <span>Mostrar:</span>
       <button class="filtro-btn activo" onclick="filtrarRecursos(this, 'todos')">Todos</button>
       <button class="filtro-btn" onclick="filtrarRecursos(this, 'sim')">Simuladores</button>
-      <button class="filtro-btn" onclick="filtrarRecursos(this, 'pdf')">Repartidos</button>
-      <button class="filtro-btn" onclick="filtrarRecursos(this, 'lab')">Prácticas</button>
+      <button class="filtro-btn" onclick="filtrarRecursos(this, 'repartido')">Repartidos</button>
+      <button class="filtro-btn" onclick="filtrarRecursos(this, 'lab')">Laboratorios</button>
+      <button class="filtro-btn" onclick="filtrarRecursos(this, 'actividad')">Actividades</button>
       <a href="repartidos.html?bloque=Mec%C3%A1nica" id="enlace-repartidos" class="btn" style="margin-left: auto; padding: 0.35rem 0.85rem; font-size: 0.82rem;">
-        Catálogo de PDF y ejercicios →
+        Catálogo completo de PDF →
       </a>
     </div>
 
@@ -389,9 +476,9 @@
 
       <h2 class="unidad-titulo">2. Dinámica y Principios de Conservación</h2>
       <div class="grid">
-        <article class="card" data-tipo="pdf">
+        <article class="card" data-tipo="repartido">
           <div>
-            <span class="etiqueta tag-pdf">Repartido PDF</span>
+            <span class="etiqueta tag-rep">Repartido</span>
             <h3>Leyes de Newton y diagramas de cuerpo libre</h3>
             <p>Identificación de fuerzas, distinción entre dirección y sentido, y resolución de sistemas vinculados.</p>
           </div>
@@ -400,7 +487,7 @@
 
         <article class="card" data-tipo="lab">
           <div>
-            <span class="etiqueta tag-lab">Práctica</span>
+            <span class="etiqueta tag-lab">Laboratorio</span>
             <h3>Determinación experimental de la aceleración gravitatoria</h3>
             <p>Protocolo de laboratorio y tratamiento de incertidumbres en mediciones de tiempo.</p>
           </div>
@@ -622,9 +709,9 @@
 
       <h2 class="unidad-titulo">1. Física Cuántica y Estructura Atómica</h2>
       <div class="grid">
-        <article class="card" data-tipo="pdf">
+        <article class="card" data-tipo="repartido">
           <div>
-            <span class="etiqueta tag-pdf">Repartido PDF</span>
+            <span class="etiqueta tag-rep">Repartido</span>
             <h3>Cuantización de la energía y Efecto Fotoeléctrico</h3>
             <p>Hipótesis de Planck, modelo fotónico de Einstein y espectros atómicos.</p>
           </div>
@@ -634,9 +721,9 @@
 
       <h2 class="unidad-titulo">2. Relatividad y Física Nuclear</h2>
       <div class="grid">
-        <article class="card" data-tipo="pdf">
+        <article class="card" data-tipo="repartido">
           <div>
-            <span class="etiqueta tag-pdf">Repartido PDF</span>
+            <span class="etiqueta tag-rep">Repartido</span>
             <h3>Postulados de la Relatividad Especial</h3>
             <p>Dilatación del tiempo, contracción de la longitud y equivalencia masa-energía.</p>
           </div>
@@ -652,18 +739,18 @@
     <section class="seccion-apoyo">
       <h2 class="unidad-titulo">Herramientas de Apoyo</h2>
       <div class="grid">
-        <article class="card" data-tipo="sim">
+        <article class="card" data-tipo="actividad">
           <div>
-            <span class="etiqueta tag-tool">Tutorial Interactivo</span>
+            <span class="etiqueta tag-act">Actividad</span>
             <h3>Uso de la Calculadora Científica</h3>
             <p>Guía práctica para notación científica, funciones trigonométricas, potencias y configuración de modos.</p>
           </div>
-          <a href="https://eporleyuy-lgtm.github.io/Uso_Calculadora_Cient-fica/" target="_blank" class="btn btn-primario">Abrir tutorial →</a>
+          <a href="https://eporleyuy-lgtm.github.io/Uso_Calculadora_Cient-fica/" target="_blank" class="btn btn-primario">Abrir actividad →</a>
         </article>
 
-        <article class="card" data-tipo="pdf">
+        <article class="card" data-tipo="repartido">
           <div>
-            <span class="etiqueta tag-pdf">Biblioteca PDF</span>
+            <span class="etiqueta tag-rep">Repartido</span>
             <h3>Repartidos y Guías de Ejercicios</h3>
             <p>Acceso centralizado a todos los PDF compilados en LaTeX, filtrables por bloque, tipo y tema.</p>
           </div>
@@ -720,6 +807,15 @@
         b.classList.toggle('activo', index === 0);
       });
       document.querySelectorAll('.card').forEach(c => c.classList.remove('oculta'));
+    }
+
+    function alternarTema() {
+      document.body.classList.toggle('dark');
+      const esOscuro = document.body.classList.contains('dark');
+      const btn = document.getElementById('themeToggle');
+      if (btn) {
+        btn.textContent = esOscuro ? 'Modo claro' : 'Modo oscuro';
+      }
     }
   </script>
 
