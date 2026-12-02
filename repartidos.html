@@ -3,106 +3,124 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Repartidos y Guías de Física</title>
+  <title>Repartidos y Guías — Física · Prof. Ernesto Medeiros</title>
   <style>
     :root {
-      --bg: #f4f6f9;
+      --bg: #e7efe9;
       --surface: #ffffff;
-      --surface-2: #f8fafc;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --accent: #1d4ed8;
-      --accent-hover: #1e40af;
-      --accent-soft: rgba(29, 78, 216, 0.10);
+      --surface-2: #f4f8f5;
+      --ink: #0f1f17;
+      --muted: #465c50;
+      --line: #c9dbd0;
+      --cad-bg: #143d2b;
+      --cad-grid: rgba(167, 243, 208, 0.14);
+      --cad-line: rgba(167, 243, 208, 0.36);
+      --accent: #15803d;
+      --accent-hover: #166534;
+      --accent-soft: rgba(21, 128, 61, 0.11);
+      --shadow-block:
+        0 14px 28px -6px rgba(15, 35, 24, 0.16),
+        0 4px 10px -2px rgba(15, 35, 24, 0.08);
+      --shadow-card:
+        0 8px 18px -4px rgba(15, 35, 24, 0.12),
+        0 2px 6px -1px rgba(15, 35, 24, 0.07);
+      --shadow-card-hover:
+        0 18px 30px -6px rgba(15, 35, 24, 0.22),
+        0 6px 12px -2px rgba(21, 128, 61, 0.14);
 
-      --tag-teorico-bg: #dbeafe;
-      --tag-teorico-fg: #1e40af;
-      --tag-actividad-bg: #f3e8ff;
-      --tag-actividad-fg: #6b21a8;
+      --tag-teorico-bg: #dcfce7;
+      --tag-teorico-fg: #166534;
+      --tag-actividad-bg: #e0f2fe;
+      --tag-actividad-fg: #075985;
       --tag-repartido-bg: #fef3c7;
       --tag-repartido-fg: #92400e;
-      --tag-lab-bg: #dcfce7;
-      --tag-lab-fg: #166534;
+      --tag-lab-bg: #d1fae5;
+      --tag-lab-fg: #065f46;
       --tag-eval-bg: #fee2e2;
       --tag-eval-fg: #991b1b;
-      --tag-sol-bg: #e0f2fe;
-      --tag-sol-fg: #075985;
-
-      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --tag-sol-bg: #e0e7ff;
+      --tag-sol-fg: #3730a3;
     }
 
     body.dark {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-2: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: #273549;
-      --accent: #3b82f6;
-      --accent-hover: #2563eb;
-      --accent-soft: rgba(59, 130, 246, 0.16);
+      --bg: #08120d;
+      --surface: #101f18;
+      --surface-2: #172b21;
+      --ink: #f0fdf4;
+      --muted: #94b3a2;
+      --line: #233d30;
+      --cad-bg: #092418;
+      --cad-grid: rgba(110, 231, 183, 0.09);
+      --cad-line: rgba(110, 231, 183, 0.26);
+      --accent: #34d399;
+      --accent-hover: #10b981;
+      --accent-soft: rgba(52, 211, 153, 0.15);
+      --shadow-block:
+        0 18px 34px -6px rgba(0, 0, 0, 0.65),
+        0 6px 14px -2px rgba(0, 0, 0, 0.45);
+      --shadow-card:
+        0 10px 20px -4px rgba(0, 0, 0, 0.52),
+        0 3px 8px -1px rgba(0, 0, 0, 0.35);
+      --shadow-card-hover:
+        0 20px 34px -6px rgba(0, 0, 0, 0.72),
+        0 6px 14px -2px rgba(52, 211, 153, 0.16);
 
-      --tag-teorico-bg: rgba(59, 130, 246, 0.20);
-      --tag-teorico-fg: #93c5fd;
-      --tag-actividad-bg: rgba(168, 85, 247, 0.20);
-      --tag-actividad-fg: #d8b4fe;
+      --tag-teorico-bg: rgba(52, 211, 153, 0.20);
+      --tag-teorico-fg: #6ee7b7;
+      --tag-actividad-bg: rgba(56, 189, 248, 0.20);
+      --tag-actividad-fg: #7dd3fc;
       --tag-repartido-bg: rgba(245, 158, 11, 0.20);
       --tag-repartido-fg: #fcd34d;
-      --tag-lab-bg: rgba(16, 185, 129, 0.20);
-      --tag-lab-fg: #6ee7b7;
+      --tag-lab-bg: rgba(16, 185, 129, 0.24);
+      --tag-lab-fg: #a7f3d0;
       --tag-eval-bg: rgba(239, 68, 68, 0.20);
       --tag-eval-fg: #fca5a5;
-      --tag-sol-bg: rgba(14, 165, 233, 0.20);
-      --tag-sol-fg: #7dd3fc;
-
-      --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      --tag-sol-bg: rgba(129, 140, 248, 0.20);
+      --tag-sol-fg: #c7d2fe;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
+      color: var(--ink);
+      line-height: 1.55;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    .wrap {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 28px 20px 60px;
+    a { color: inherit; text-decoration: none; }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(15, 35, 24, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 40;
     }
 
-    header {
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.8rem 1.25rem;
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
-      margin-bottom: 24px;
+      gap: 1rem;
       flex-wrap: wrap;
     }
 
-    header h1 {
-      font-size: 1.65rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
+    .brand {
+      font-weight: 800;
+      font-size: 0.98rem;
+      letter-spacing: -0.01em;
     }
 
-    header p {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-top: 4px;
-    }
-
-    .header-actions {
+    .nav-actions {
       display: flex;
-      gap: 8px;
+      align-items: center;
+      gap: 0.65rem;
       flex-wrap: wrap;
     }
 
@@ -110,62 +128,118 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 8px 14px;
-      font-size: 0.88rem;
-      font-weight: 600;
+      gap: 0.4rem;
+      padding: 0.56rem 1rem;
       border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 700;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink);
       cursor: pointer;
-      text-decoration: none;
-      transition: all 0.15s ease;
+      box-shadow: 0 2px 5px rgba(15, 35, 24, 0.06);
+      transition: all 0.18s ease;
     }
 
     .btn:hover {
-      background: var(--surface-2);
       border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
     }
 
     .btn-primary {
       background: var(--accent);
       border-color: var(--accent);
       color: #ffffff;
+      box-shadow: 0 6px 14px -3px rgba(21, 128, 61, 0.35);
+    }
+
+    body.dark .btn-primary {
+      color: #06130d;
+      box-shadow: 0 6px 16px -3px rgba(0, 0, 0, 0.55);
     }
 
     .btn-primary:hover {
       background: var(--accent-hover);
       border-color: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    body.dark .btn-primary:hover { color: #06130d; }
+
+    .hero {
+      background-color: var(--cad-bg);
+      background-image:
+        linear-gradient(to right, var(--cad-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--cad-grid) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: #f0fdf4;
+      padding: 2.5rem 1.25rem 3.2rem;
+      border-bottom: 1px solid var(--cad-line);
+    }
+
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .hero-kicker {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #6ee7b7;
+      margin-bottom: 0.45rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 3.8vw, 2.45rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.45rem;
+    }
+
+    .hero p {
+      color: #d1fae5;
+      font-size: 0.96rem;
+      max-width: 640px;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 4rem;
     }
 
     .bloques-nav {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 18px;
+      gap: 0.9rem;
+      margin-top: -2.2rem;
+      margin-bottom: 1.35rem;
+      position: relative;
+      z-index: 10;
     }
 
     @media (max-width: 720px) {
-      .bloques-nav {
-        grid-template-columns: 1fr;
-      }
+      .bloques-nav { grid-template-columns: 1fr; margin-top: 0; }
     }
 
     .bloque-tab {
       text-align: left;
-      padding: 14px 16px;
+      padding: 1rem 1.15rem;
       border-radius: 12px;
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
       background: var(--surface);
-      color: var(--text);
+      color: var(--ink);
       cursor: pointer;
-      transition: all 0.15s ease;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-block);
+      transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
     }
 
     .bloque-tab:hover {
       border-color: var(--accent);
+      transform: translateY(-2px);
     }
 
     .bloque-tab.active {
@@ -177,44 +251,42 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 0.5rem;
     }
 
     .bloque-tab-title {
-      font-size: 1rem;
-      font-weight: 700;
+      font-size: 0.98rem;
+      font-weight: 800;
     }
 
-    .bloque-tab.active .bloque-tab-title {
-      color: var(--accent);
-    }
+    .bloque-tab.active .bloque-tab-title { color: var(--accent); }
 
     .bloque-count {
       font-size: 0.78rem;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 0.15rem 0.55rem;
       border-radius: 999px;
       background: var(--surface-2);
       color: var(--muted);
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
     }
 
     .bloque-tab-sub {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--muted);
-      margin-top: 3px;
+      margin-top: 0.25rem;
     }
 
     .toolbar {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
       border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 22px;
-      box-shadow: var(--shadow);
+      padding: 0.95rem 1.15rem;
+      margin-bottom: 1.65rem;
+      box-shadow: var(--shadow-block);
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 0.85rem;
       align-items: center;
       justify-content: space-between;
     }
@@ -222,35 +294,32 @@
     .filter-group {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 0.45rem;
       flex-wrap: wrap;
     }
 
     .filter-label {
-      font-size: 0.8rem;
-      font-weight: 700;
+      font-size: 0.78rem;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--muted);
-      margin-right: 4px;
+      margin-right: 0.25rem;
     }
 
     .pill {
-      padding: 6px 12px;
-      font-size: 0.84rem;
-      font-weight: 600;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 700;
       border-radius: 999px;
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
       background: var(--surface-2);
       color: var(--muted);
       cursor: pointer;
       transition: all 0.15s ease;
     }
 
-    .pill:hover {
-      color: var(--text);
-      border-color: var(--accent);
-    }
+    .pill:hover { color: var(--ink); border-color: var(--accent); }
 
     .pill.active {
       background: var(--accent);
@@ -258,59 +327,66 @@
       color: #ffffff;
     }
 
+    body.dark .pill.active { color: #06130d; }
+
     .search-input {
-      padding: 8px 12px;
+      padding: 0.52rem 0.85rem;
       font-size: 0.88rem;
       border-radius: 8px;
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
       background: var(--surface-2);
-      color: var(--text);
-      min-width: 230px;
+      color: var(--ink);
+      min-width: 220px;
       outline: none;
     }
 
-    .search-input:focus {
-      border-color: var(--accent);
-    }
+    .search-input:focus { border-color: var(--accent); }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1.2rem;
     }
 
     .card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
       border-radius: 12px;
-      padding: 18px;
-      box-shadow: var(--shadow);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      gap: 1rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-card-hover);
+      border-color: var(--accent);
     }
 
     .card-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
     }
 
     .tema {
-      font-size: 0.78rem;
-      font-weight: 700;
+      font-size: 0.76rem;
+      font-weight: 800;
       color: var(--accent);
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
 
     .badge {
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      padding: 3px 9px;
+      padding: 0.2rem 0.6rem;
       border-radius: 999px;
       text-transform: uppercase;
       letter-spacing: 0.03em;
@@ -324,91 +400,83 @@
     .badge-solucionario { background: var(--tag-sol-bg); color: var(--tag-sol-fg); }
 
     .card h2 {
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       font-weight: 700;
-      margin-bottom: 6px;
+      margin-bottom: 0.35rem;
     }
 
     .card p {
-      font-size: 0.89rem;
+      font-size: 0.88rem;
       color: var(--muted);
     }
 
     .card-actions {
       display: flex;
-      gap: 8px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
+      gap: 0.55rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--line);
     }
 
     .card-actions .btn {
       flex: 1;
-      padding: 7px 10px;
+      padding: 0.5rem 0.75rem;
       font-size: 0.84rem;
     }
 
     .empty {
       grid-column: 1 / -1;
       text-align: center;
-      padding: 40px 20px;
+      padding: 2.5rem 1.25rem;
       background: var(--surface);
-      border: 1px dashed var(--border);
+      border: 1px dashed var(--line);
       border-radius: 12px;
       color: var(--muted);
+      box-shadow: var(--shadow-block);
     }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.72);
+      background: rgba(2, 10, 6, 0.74);
       backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 1rem;
       z-index: 100;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal {
       width: 100%;
       max-width: 920px;
       height: 86vh;
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
       border-radius: 14px;
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
 
     .modal-header {
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 1.15rem;
+      border-bottom: 1px solid var(--line);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 0.75rem;
       flex-wrap: wrap;
     }
 
-    .modal-title {
-      font-size: 1rem;
-      font-weight: 700;
-    }
-
-    .modal-sub {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
+    .modal-title { font-size: 1rem; font-weight: 700; }
+    .modal-sub { font-size: 0.8rem; color: var(--muted); }
 
     .modal-controls {
       display: flex;
-      gap: 8px;
+      gap: 0.5rem;
       align-items: center;
       flex-wrap: wrap;
     }
@@ -428,62 +496,59 @@
 
     .demo-sheet {
       max-width: 680px;
-      margin: 28px auto;
+      margin: 1.75rem auto;
       background: #ffffff;
       color: #111827;
-      padding: 36px 40px;
-      border-radius: 6px;
+      padding: 2.25rem;
+      border-radius: 8px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-      font-family: "Liberation Serif", Georgia, "Times New Roman", serif;
     }
 
     .demo-sheet .meta {
-      font-family: system-ui, sans-serif;
       font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: #4b5563;
       border-bottom: 1px solid #d1d5db;
-      padding-bottom: 8px;
-      margin-bottom: 18px;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
     }
 
-    .demo-sheet h3 {
-      font-size: 1.35rem;
-      margin-bottom: 12px;
-    }
-
-    .demo-sheet p {
-      font-size: 1rem;
-      margin-bottom: 12px;
-      color: #1f2937;
-    }
+    .demo-sheet h3 { font-size: 1.3rem; margin-bottom: 0.75rem; }
+    .demo-sheet p { font-size: 0.96rem; margin-bottom: 0.75rem; color: #1f2937; }
 
     .demo-note {
-      font-family: system-ui, sans-serif;
-      font-size: 0.84rem;
-      background: #eff6ff;
-      color: #1e3a8a;
-      border-left: 4px solid #2563eb;
-      padding: 10px 14px;
+      font-size: 0.85rem;
+      background: #ecfdf5;
+      color: #065f46;
+      border-left: 4px solid #15803d;
+      padding: 0.75rem 1rem;
       border-radius: 4px;
-      margin-top: 16px;
+      margin-top: 1rem;
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div>
-        <h1>Repartidos y Guías de Física</h1>
-        <p>Materiales compilados en LaTeX alojados en Google Drive, organizados por bloque temático.</p>
-      </div>
-      <div class="header-actions">
-        <a class="btn" href="index.html">← Simuladores</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">FÍSICA · PROF. ERNESTO MEDEIROS</a>
+      <div class="nav-actions">
+        <a class="btn" href="index.html">← Inicio y Simuladores</a>
         <button class="btn" id="themeToggle" type="button">Modo oscuro</button>
       </div>
-    </header>
+    </div>
+  </header>
 
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-kicker">Catálogo de PDF · Guías y Laboratorios en LaTeX</div>
+      <h1>Repartidos y Materiales de Física</h1>
+      <p>Consultá, previsualizá o descargá repartidos, actividades y guías de laboratorio organizados por bloque temático.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
     <nav class="bloques-nav" aria-label="Bloques temáticos principales">
       <button class="bloque-tab active" data-bloque="Mecánica" type="button">
         <div class="bloque-tab-top">
@@ -614,7 +679,7 @@
         tema: "Dinámica",
         tipo: "Actividad",
         titulo: "Desafíos de inercia: Analizando el movimiento en la vida real",
-        resumen: "Seis situaciones cotidianas y espaciales (frenado, boleadora, sondas Voyager, tropiezos) para argumentar con el Principio de Inercia.",
+        resumen: "Seis situaciones cotidianas y espaciales para argumentar con el Principio de Inercia.",
         driveId: "1v43_fBGPi7WW_Bw4mx7_RP76QJ3WjZLK"
       },
       {
@@ -650,7 +715,7 @@
         tema: "Ondas Mecánicas",
         tipo: "Repartido",
         titulo: "Clasificación y propiedades de las ondas",
-        resumen: "Criterios de clasificación (naturaleza, dimensión, vibración) y determinación gráfica de amplitud, longitud de onda, período y frecuencia.",
+        resumen: "Criterios de clasificación y determinación gráfica de amplitud, longitud de onda, período y frecuencia.",
         driveId: "1u7ZOKavl4c17CH24KenNkYRXWPUItCUx"
       },
 
@@ -688,7 +753,7 @@
         tema: "Ley de Ampère",
         tipo: "Repartido",
         titulo: "Repartido de ejercicios: Circulación magnética y Ley de Ampère",
-        resumen: "Cálculo de circulación en curvas cerradas, campo de conductores rectos y aplicaciones en magnetoencefalografía y marcapasos.",
+        resumen: "Cálculo de circulación en curvas cerradas, campo de conductores rectos y aplicaciones físicas.",
         driveId: "1C4ayL2Eot9-6S_eFDZizg859xZqDKd8m"
       },
       {
@@ -706,7 +771,7 @@
         tema: "Inducción Electromagnética",
         tipo: "Laboratorio",
         titulo: "Laboratorio virtual: Inducción electromagnética (Cap. 20)",
-        resumen: "Exploración cualitativa y cuantitativa del número de espiras, variación de flujo y regla de la mano derecha para corriente inducida.",
+        resumen: "Exploración cualitativa y cuantitativa del número de espiras, variación de flujo y regla de la mano derecha.",
         driveId: "1gqq_UDccRgOKqMvy3gZT89IX3GokTnWw"
       },
       {
@@ -715,7 +780,7 @@
         tema: "Inducción Electromagnética",
         tipo: "Laboratorio",
         titulo: "Estudio temporal de la señal de FEM inducida",
-        resumen: "Muestreo temporal en CSV y análisis gráfico en Google Sheets para comparar periodo, frecuencia y amplitud en paso suave y enérgico.",
+        resumen: "Muestreo temporal en CSV y análisis gráfico en Google Sheets para comparar periodo, frecuencia y amplitud.",
         driveId: "1_htB1PR1YhhaJj6EqEd2jh_UFudZ58Gb"
       },
       {
@@ -724,7 +789,7 @@
         tema: "Inducción Electromagnética",
         tipo: "Laboratorio",
         titulo: "Modelización de la FEM en un generador",
-        resumen: "Guía experimental virtual 3D para exportar datos de rotación de espira y validar la función sinusoidal ε(t) en planilla de cálculo.",
+        resumen: "Guía experimental virtual 3D para exportar datos de rotación de espira y validar la función sinusoidal ε(t).",
         driveId: "1tWE8NEt0Qv1T4TpJm-t21sn4TQnO3kFI"
       },
       {
@@ -733,7 +798,7 @@
         tema: "Inducción Electromagnética",
         tipo: "Repartido",
         titulo: "Repartido de ejercicios: Flujo magnético y Ley de Faraday",
-        resumen: "Problemas de flujo en espiras y superficies inclinadas, caída de imanes en tubos conductores, generadores y contrafem.",
+        resumen: "Problemas de flujo en espiras, caída de imanes en tubos conductores, generadores y contrafem.",
         driveId: "1AT7keRF8sOAqqaFDbYKeXYQvZVxe6jn8"
       },
       {
@@ -742,7 +807,7 @@
         tema: "Ondas Electromagnéticas",
         tipo: "Repartido",
         titulo: "Ondas electromagnéticas: Ecuaciones, gráficas y mano derecha",
-        resumen: "Lectura espacial y temporal de E(x,t) y B(x,t), sentido de propagación, geometría 3D de ejes y fuentes de emisión.",
+        resumen: "Lectura espacial y temporal de E(x,t) y B(x,t), sentido de propagación y geometría 3D de ejes.",
         driveId: "1jW7BGi2qTCC6_DfB6yibVTKOrWbKIRp1"
       },
       {
@@ -751,7 +816,7 @@
         tema: "Óptica Ondulatoria",
         tipo: "Teórico",
         titulo: "Interferencia y difracción de la luz: De Young a las redes",
-        resumen: "Marco teórico y matemático de la doble rendija de Young, rendija única y redes de difracción para determinar longitud de onda.",
+        resumen: "Marco teórico y matemático de la doble rendija de Young, rendija única y redes de difracción.",
         driveId: "1FOgXZJw1VhQtrOa6CMEEhG7wEhG6QFla"
       },
 
@@ -898,7 +963,7 @@
             <h3>${item.titulo}</h3>
             <p>${item.resumen}</p>
             <div class="demo-note">
-              <strong>Cómo enlazar este PDF:</strong> sube el archivo compilado en LaTeX a tu Google Drive, copia su ID desde el enlace compartido y escríbelo en <code>driveId: "TU_ID"</code> dentro del arreglo <code>REPARTIDOS</code>.
+              <strong>Cómo enlazar este PDF:</strong> subí el archivo compilado en LaTeX a tu Google Drive, copiá su ID y completá <code>driveId</code> en <code>REPARTIDOS</code>.
             </div>
           </div>
         `;
