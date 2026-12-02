@@ -1,268 +1,301 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Física — Prof. Ernesto Medeiros</title>
   <style>
     :root {
-      --bg: #f1f5f9;
+      --bg: #e7efe9;
       --surface: #ffffff;
-      --surface-alt: #f8fafc;
-      --primary: #0f172a;
-      --accent: #0284c7;
-      --accent-hover: #0369a1;
-      --accent-soft: #e0f2fe;
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --border: #e2e8f0;
-      --btn-border: #bae6fd;
-      --card-hover-border: #cbd5e1;
-      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
-      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -6px rgba(15, 23, 42, 0.05);
-      --radius: 14px;
+      --surface-alt: #f4f8f5;
+      --ink: #0f1f17;
+      --muted: #465c50;
+      --line: #c9dbd0;
+      --cad-bg: #143d2b;
+      --cad-grid: rgba(167, 243, 208, 0.14);
+      --cad-line: rgba(167, 243, 208, 0.36);
+      --accent: #15803d;
+      --accent-hover: #166534;
+      --accent-soft: #dcfce7;
+      --shadow-block:
+        0 14px 28px -6px rgba(15, 35, 24, 0.16),
+        0 4px 10px -2px rgba(15, 35, 24, 0.08),
+        0 0 0 1px rgba(21, 128, 61, 0.06);
+      --shadow-card:
+        0 8px 18px -4px rgba(15, 35, 24, 0.12),
+        0 2px 6px -1px rgba(15, 35, 24, 0.07);
+      --shadow-card-hover:
+        0 18px 30px -6px rgba(15, 35, 24, 0.22),
+        0 6px 12px -2px rgba(21, 128, 61, 0.14);
 
-      --tag-sim-bg: #e0f2fe;
-      --tag-sim-fg: #0369a1;
-      --tag-rep-bg: #fef3c7;
-      --tag-rep-fg: #92400e;
-      --tag-lab-bg: #dcfce7;
-      --tag-lab-fg: #166534;
-      --tag-act-bg: #f3e8ff;
-      --tag-act-fg: #6b21a8;
+      --tag-sim-bg: #dcfce7;
+      --tag-sim-fg: #166534;
+      --tag-act-bg: #e0f2fe;
+      --tag-act-fg: #075985;
     }
 
     body.dark {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-alt: #1e293b;
-      --primary: #38bdf8;
-      --accent: #38bdf8;
-      --accent-hover: #0284c7;
-      --accent-soft: rgba(56, 189, 248, 0.16);
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --border: #273549;
-      --btn-border: #334155;
-      --card-hover-border: #475569;
-      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.28);
-      --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.45);
+      --bg: #08120d;
+      --surface: #101f18;
+      --surface-alt: #172b21;
+      --ink: #f0fdf4;
+      --muted: #94b3a2;
+      --line: #233d30;
+      --cad-bg: #092418;
+      --cad-grid: rgba(110, 231, 183, 0.09);
+      --cad-line: rgba(110, 231, 183, 0.26);
+      --accent: #34d399;
+      --accent-hover: #10b981;
+      --accent-soft: rgba(52, 211, 153, 0.15);
+      --shadow-block:
+        0 18px 34px -6px rgba(0, 0, 0, 0.65),
+        0 6px 14px -2px rgba(0, 0, 0, 0.45);
+      --shadow-card:
+        0 10px 20px -4px rgba(0, 0, 0, 0.52),
+        0 3px 8px -1px rgba(0, 0, 0, 0.35);
+      --shadow-card-hover:
+        0 20px 34px -6px rgba(0, 0, 0, 0.72),
+        0 6px 14px -2px rgba(52, 211, 153, 0.16);
 
-      --tag-sim-bg: rgba(56, 189, 248, 0.18);
-      --tag-sim-fg: #7dd3fc;
-      --tag-rep-bg: rgba(245, 158, 11, 0.20);
-      --tag-rep-fg: #fcd34d;
-      --tag-lab-bg: rgba(16, 185, 129, 0.20);
-      --tag-lab-fg: #6ee7b7;
-      --tag-act-bg: rgba(168, 85, 247, 0.20);
-      --tag-act-fg: #d8b4fe;
+      --tag-sim-bg: rgba(52, 211, 153, 0.18);
+      --tag-sim-fg: #6ee7b7;
+      --tag-act-bg: rgba(56, 189, 248, 0.18);
+      --tag-act-fg: #7dd3fc;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background-color: var(--bg);
-      color: var(--text-main);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
       line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    /* Cabecera */
-    header {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #0c4a6e 100%);
-      color: #ffffff;
-      padding: 2.6rem 1.25rem 3.4rem;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
+    a { color: inherit; text-decoration: none; }
+
+    /* Barra superior */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(15, 35, 24, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 40;
     }
 
-    header::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
-      background-size: 22px 22px;
-      pointer-events: none;
-    }
-
-    .header-top-bar {
-      position: relative;
-      max-width: 960px;
-      margin: 0 auto 0.5rem;
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.8rem 1.25rem;
       display: flex;
-      justify-content: flex-end;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
     }
 
-    .theme-btn {
+    .brand {
+      font-weight: 800;
+      font-size: 0.98rem;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    .btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 0.4rem;
-      background: rgba(15, 23, 42, 0.55);
-      color: #f8fafc;
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      padding: 0.4rem 0.85rem;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
+      padding: 0.58rem 1.05rem;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      border: 1px solid var(--line);
+      background: var(--surface-alt);
+      color: var(--ink);
       cursor: pointer;
+      box-shadow: 0 2px 5px rgba(15, 35, 24, 0.06);
       transition: all 0.18s ease;
     }
 
-    .theme-btn:hover {
-      background: rgba(56, 189, 248, 0.22);
-      border-color: #7dd3fc;
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
     }
 
-    .header-content {
-      position: relative;
-      max-width: 760px;
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 6px 14px -3px rgba(21, 128, 61, 0.35);
+    }
+
+    body.dark .btn-primary {
+      color: #06130d;
+      box-shadow: 0 6px 16px -3px rgba(0, 0, 0, 0.55);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    body.dark .btn-primary:hover { color: #06130d; }
+
+    /* Portada técnica estilo plano CAD en verde */
+    .hero {
+      background-color: var(--cad-bg);
+      background-image:
+        linear-gradient(to right, var(--cad-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--cad-grid) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: #f0fdf4;
+      padding: 3.4rem 1.25rem 4.2rem;
+      border-bottom: 1px solid var(--cad-line);
+    }
+
+    .hero-inner {
+      max-width: 1120px;
       margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.38fr 0.62fr;
+      gap: 2rem;
+      align-items: center;
     }
 
-    .badge-header {
-      display: inline-block;
-      background: rgba(56, 189, 248, 0.18);
-      color: #7dd3fc;
-      border: 1px solid rgba(125, 211, 252, 0.3);
-      font-size: 0.76rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
+    @media (max-width: 860px) {
+      .hero-inner { grid-template-columns: 1fr; }
+    }
+
+    .hero-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      padding: 0.25rem 0.75rem;
-      border-radius: 999px;
-      margin-bottom: 0.7rem;
-    }
-
-    header h1 {
-      font-size: clamp(1.7rem, 4vw, 2.35rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.3rem;
-    }
-
-    .docente-nombre {
-      font-size: 1.12rem;
-      font-weight: 600;
-      color: #38bdf8;
-      letter-spacing: 0.01em;
+      color: #6ee7b7;
       margin-bottom: 0.55rem;
     }
 
-    .header-desc {
-      color: #cbd5e1;
-      font-size: 0.96rem;
-      max-width: 560px;
-      margin: 0 auto;
+    .hero h1 {
+      font-size: clamp(2.45rem, 5.5vw, 3.85rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.95rem;
     }
 
-    /* Navegación de 3 pestañas */
+    .hero p {
+      color: #d1fae5;
+      font-size: 1rem;
+      max-width: 580px;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-lab-frame {
+      border: 1px solid var(--cad-line);
+      background: rgba(6, 24, 16, 0.45);
+      border-radius: 12px;
+      padding: 0.5rem;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.38);
+      max-width: 390px;
+      justify-self: end;
+      width: 100%;
+    }
+
+    @media (max-width: 860px) {
+      .hero-lab-frame {
+        max-width: 340px;
+        justify-self: start;
+      }
+    }
+
+    .hero-lab-img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
+
+    /* Pestañas de bloques temáticos */
     .nav-wrapper {
-      max-width: 960px;
-      margin: -1.65rem auto 1.75rem;
-      padding: 0 1rem;
+      max-width: 1120px;
+      margin: -1.65rem auto 1.65rem;
+      padding: 0 1.25rem;
       position: relative;
       z-index: 10;
     }
 
     .tabs {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 0.35rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
       background: var(--surface);
-      padding: 0.45rem;
-      border-radius: 16px;
-      box-shadow: var(--shadow-md);
-      border: 1px solid var(--border);
+      padding: 0.5rem;
+      border-radius: 14px;
+      box-shadow: var(--shadow-block);
+      border: 1px solid var(--line);
+    }
+
+    @media (max-width: 680px) {
+      .tabs { grid-template-columns: 1fr; }
     }
 
     .tab-btn {
-      padding: 0.7rem 1.2rem;
-      border: none;
+      padding: 0.75rem 1rem;
+      border: 1px solid transparent;
       background: transparent;
-      font-size: 0.88rem;
-      font-weight: 700;
+      font-size: 0.9rem;
+      font-weight: 800;
       letter-spacing: 0.03em;
-      color: var(--text-muted);
+      color: var(--muted);
       cursor: pointer;
-      border-radius: 11px;
-      transition: all 0.2s ease;
+      border-radius: 10px;
+      transition: all 0.18s ease;
     }
 
     .tab-btn:hover {
       background: var(--surface-alt);
-      color: var(--text-main);
+      color: var(--ink);
     }
 
     .tab-btn.activo {
       background: var(--accent);
-      color: #0b1120;
-      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
-    }
-
-    body:not(.dark) .tab-btn.activo {
       color: #ffffff;
+      box-shadow: 0 6px 14px -3px rgba(21, 128, 61, 0.35);
     }
 
-    /* Contenedor principal */
-    main {
-      max-width: 960px;
-      margin: 0 auto 3rem;
-      padding: 0 1rem;
+    body.dark .tab-btn.activo { color: #06130d; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.5rem 1.25rem 2.5rem;
     }
 
-    /* Barra de filtros por tipo de recurso */
-    .filtros {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .filtros span {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-right: 0.25rem;
-    }
-
-    .filtro-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      padding: 0.35rem 0.85rem;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .filtro-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .filtro-btn.activo {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-    }
-
-    body.dark .filtro-btn.activo {
-      color: #0b1120;
-    }
-
-    /* Paneles */
-    .panel {
-      display: none;
-      animation: fadeIn 0.25s ease;
-    }
-
+    .panel { display: none; animation: fadeIn 0.2s ease; }
     .panel.activo { display: block; }
 
     @keyframes fadeIn {
@@ -270,32 +303,66 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .unidad-titulo {
-      font-size: 1.18rem;
-      font-weight: 700;
-      color: var(--text-main);
-      margin: 2.1rem 0 0.95rem;
-      padding-bottom: 0.4rem;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
+    /* Bloque de simuladores que sobresale de la página */
+    .division-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1.6rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-block);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
 
-    .unidad-titulo:first-of-type {
-      margin-top: 0.75rem;
+    .division-box:hover {
+      transform: translateY(-2px);
     }
+
+    .division-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding-bottom: 0.8rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .division-header h2 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .division-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .unidad-titulo {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 1.35rem 0 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .unidad-titulo:first-of-type { margin-top: 0; }
 
     .unidad-titulo::before {
       content: "";
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: var(--accent);
       flex-shrink: 0;
     }
 
-    /* Cuadrícula y tarjetas */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -303,529 +370,579 @@
     }
 
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.35rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1.2rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: var(--shadow-sm);
+      gap: 1rem;
+      box-shadow: var(--shadow-card);
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
     .card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--card-hover-border);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-card-hover);
+      border-color: var(--accent);
     }
-
-    .card.oculta { display: none; }
 
     .etiqueta {
       display: inline-flex;
-      align-items: center;
       font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      padding: 0.25rem 0.65rem;
+      padding: 0.22rem 0.6rem;
       border-radius: 999px;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.65rem;
       width: fit-content;
     }
 
     .tag-sim { background: var(--tag-sim-bg); color: var(--tag-sim-fg); }
-    .tag-repartido { background: var(--tag-rep-bg); color: var(--tag-rep-fg); }
-    .tag-lab { background: var(--tag-lab-bg); color: var(--tag-lab-fg); }
-    .tag-actividad { background: var(--tag-act-bg); color: var(--tag-act-fg); }
+    .tag-act { background: var(--tag-act-bg); color: var(--tag-act-fg); }
 
     .card h3 {
-      font-size: 1.06rem;
+      font-size: 1.03rem;
       font-weight: 700;
-      margin-bottom: 0.45rem;
-      color: var(--text-main);
+      margin-bottom: 0.35rem;
     }
 
     .card p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 1.25rem;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-      background: var(--surface-alt);
-      color: var(--accent);
-      border: 1px solid var(--btn-border);
-      text-decoration: none;
-      padding: 0.6rem 1rem;
-      border-radius: 10px;
-      font-weight: 600;
       font-size: 0.88rem;
-      transition: all 0.2s ease;
-      cursor: pointer;
+      color: var(--muted);
     }
 
-    .btn:hover {
-      background: var(--accent);
-      color: #ffffff;
+    /* Sección docente y formulario */
+    .docente-box, .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1.85rem;
+      box-shadow: var(--shadow-block);
+      transition: transform 0.22s ease;
+    }
+
+    .docente-box:hover, .contact-box:hover {
+      transform: translateY(-2px);
+    }
+
+    .docente-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 1.75rem;
+      align-items: center;
+    }
+
+    @media (max-width: 760px) {
+      .docente-grid { grid-template-columns: 1fr; }
+    }
+
+    .docente-badge-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .docente-badge-box strong {
+      display: block;
+      font-size: 1.15rem;
+      margin-top: 0.4rem;
+    }
+
+    .docente-badge-box span {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 640px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.68rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.9rem;
+      box-shadow: inset 0 1px 2px rgba(15, 35, 24, 0.05);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
       border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.14);
     }
 
-    body.dark .btn:hover {
-      color: #0b1120;
-    }
+    textarea { min-height: 110px; resize: vertical; margin-bottom: 1rem; }
 
-    .btn-primario {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-    }
-
-    body.dark .btn-primario {
-      color: #0b1120;
-    }
-
-    .btn-primario:hover {
-      background: var(--accent-hover);
-      border-color: var(--accent-hover);
-      color: #ffffff;
-    }
-
-    /* Sección transversal de herramientas */
-    .seccion-apoyo {
-      margin-top: 2.75rem;
-      padding-top: 1.5rem;
-      border-top: 2px dashed var(--border);
+    .form-status {
+      margin-top: 0.8rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
     }
 
     footer {
+      border-top: 1px solid var(--line);
+      padding: 1.5rem 1.25rem;
       text-align: center;
-      padding: 1.5rem 1rem;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--muted);
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="header-top-bar">
-      <button class="theme-btn" id="themeToggle" type="button" onclick="alternarTema()">Modo oscuro</button>
-    </div>
-    <div class="header-content">
-      <span class="badge-header">Recursos de Física</span>
-      <h1>Simuladores y Material de Estudio</h1>
-      <p class="docente-nombre">Prof. Ernesto Medeiros</p>
-      <p class="header-desc">Simulaciones interactivas, repartidos, actividades y laboratorios organizados por bloque temático.</p>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#">FÍSICA · PROF. ERNESTO MEDEIROS</a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#area-trabajo">Simuladores</a>
+        <a href="#docente">Docente</a>
+        <a href="#consulta">Consulta</a>
+        <a href="repartidos.html" id="nav-repartidos">Catálogo PDF</a>
+        <button class="btn" id="themeToggle" type="button" onclick="alternarTema()">Modo oscuro</button>
+      </nav>
     </div>
   </header>
 
-  <div class="nav-wrapper">
-    <nav class="tabs" aria-label="Áreas de la Física">
-      <button class="tab-btn activo" onclick="abrirTab(this, 'tab-mecanica')">MECÁNICA</button>
-      <button class="tab-btn" onclick="abrirTab(this, 'tab-electro')">ELECTROMAGNETISMO</button>
-      <button class="tab-btn" onclick="abrirTab(this, 'tab-moderna')">MODERNA</button>
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-kicker">Simulaciones interactivas por tema</div>
+        <h1>Simuladores de Física</h1>
+        <p>
+          Explorá los simuladores organizados por bloque temático. Para repartidos, guías de laboratorio
+          y actividades en PDF, accedé al catálogo completo.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="repartidos.html" id="hero-repartidos">Abrir catálogo PDF</a>
+        </div>
+      </div>
+
+      <div class="hero-lab-frame">
+        <img
+          class="hero-lab-img"
+          src="hero-laboratorio.jpeg"
+          alt="Esquema técnico de laboratorio de Física con ondas, péndulo e instrumentos"
+        />
+      </div>
+    </div>
+  </section>
+
+  <div class="nav-wrapper" id="area-trabajo">
+    <nav class="tabs" aria-label="Bloques temáticos">
+      <button class="tab-btn activo" onclick="abrirTab(this, 'tab-mecanica', 'Mecánica')">1. MECÁNICA</button>
+      <button class="tab-btn" onclick="abrirTab(this, 'tab-electro', 'Electromagnetismo')">2. ELECTROMAGNETISMO</button>
+      <button class="tab-btn" onclick="abrirTab(this, 'tab-moderna', 'Moderna')">3. FÍSICA MODERNA</button>
     </nav>
   </div>
 
-  <main>
-    <!-- Filtro rápido por tipo de recurso y acceso al catálogo de PDF -->
-    <div class="filtros">
-      <span>Mostrar:</span>
-      <button class="filtro-btn activo" onclick="filtrarRecursos(this, 'todos')">Todos</button>
-      <button class="filtro-btn" onclick="filtrarRecursos(this, 'sim')">Simuladores</button>
-      <button class="filtro-btn" onclick="filtrarRecursos(this, 'repartido')">Repartidos</button>
-      <button class="filtro-btn" onclick="filtrarRecursos(this, 'lab')">Laboratorios</button>
-      <button class="filtro-btn" onclick="filtrarRecursos(this, 'actividad')">Actividades</button>
-      <a href="repartidos.html?bloque=Mec%C3%A1nica" id="enlace-repartidos" class="btn" style="margin-left: auto; padding: 0.35rem 0.85rem; font-size: 0.82rem;">
-        Catálogo completo de PDF →
-      </a>
-    </div>
-
+  <main class="container">
     <!-- ==========================================
-         PESTAÑA 1: MECÁNICA
+         1. MECÁNICA
          ========================================== -->
     <section id="tab-mecanica" class="panel activo">
-
-      <h2 class="unidad-titulo">1. Cinemática</h2>
-      <div class="grid">
-        <article class="card" data-tipo="sim">
+      <div class="division-box">
+        <div class="division-header">
           <div>
-            <span class="etiqueta tag-sim">Simulador</span>
-            <h3>Movimiento Rectilíneo Uniformemente Acelerado</h3>
-            <p>Analiza la evolución de la posición y la velocidad en función del tiempo para distintos valores de aceleración.</p>
+            <h2>Simuladores · Mecánica</h2>
+            <p class="division-sub">Simulaciones interactivas para explorar variables, trayectorias y gráficas.</p>
           </div>
-          <a href="https://eporleyuy-lgtm.github.io/Movimiento_Rectil-neo_Uniformemente_Acelerado/" target="_blank" class="btn btn-primario">Abrir simulador →</a>
-        </article>
+          <a class="btn" href="repartidos.html?bloque=Mec%C3%A1nica">Catálogo PDF de Mecánica →</a>
+        </div>
 
-        <article class="card" data-tipo="sim">
-          <div>
-            <span class="etiqueta tag-sim">Simulador</span>
-            <h3>Caída Libre</h3>
-            <p>Estudia el movimiento vertical bajo la acción del campo gravitatorio terrestre y sus gráficas cinemáticas.</p>
-          </div>
-          <a href="https://eporleyuy-lgtm.github.io/Caida_libre/" target="_blank" class="btn btn-primario">Abrir simulador →</a>
-        </article>
+        <h3 class="unidad-titulo">Cinemática</h3>
+        <div class="grid">
+          <article class="card">
+            <div>
+              <span class="etiqueta tag-sim">Simulador</span>
+              <h3>Movimiento Rectilíneo Uniformemente Acelerado</h3>
+              <p>Evolución de posición y velocidad en función del tiempo para distintos valores de aceleración.</p>
+            </div>
+            <a class="btn btn-primary" href="https://eporleyuy-lgtm.github.io/Movimiento_Rectil-neo_Uniformemente_Acelerado/" target="_blank" rel="noopener">Abrir simulador →</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="etiqueta tag-sim">Simulador</span>
+              <h3>Caída Libre</h3>
+              <p>Movimiento vertical bajo la acción de la gravedad y análisis de sus gráficas cinemáticas.</p>
+            </div>
+            <a class="btn btn-primary" href="https://eporleyuy-lgtm.github.io/Caida_libre/" target="_blank" rel="noopener">Abrir simulador →</a>
+          </article>
+        </div>
+
+        <h3 class="unidad-titulo">Oscilaciones y Ondas Mecánicas</h3>
+        <div class="grid">
+          <article class="card">
+            <div>
+              <span class="etiqueta tag-sim">Simulador</span>
+              <h3>Ondas mecánicas en una dimensión</h3>
+              <p>Propagación de pulsos y ondas armónicas en un medio unidimensional.</p>
+            </div>
+            <a class="btn btn-primary" href="https://eporleyuy-lgtm.github.io/simulador_ondas_1dimension/" target="_blank" rel="noopener">Abrir simulador →</a>
+          </article>
+        </div>
       </div>
-
-      <h2 class="unidad-titulo">2. Dinámica y Principios de Conservación</h2>
-      <div class="grid">
-        <article class="card" data-tipo="repartido">
-          <div>
-            <span class="etiqueta tag-rep">Repartido</span>
-            <h3>Leyes de Newton y diagramas de cuerpo libre</h3>
-            <p>Identificación de fuerzas, distinción entre dirección y sentido, y resolución de sistemas vinculados.</p>
-          </div>
-          <a href="repartidos.html?bloque=Mec%C3%A1nica" class="btn">Ver en catálogo →</a>
-        </article>
-
-        <article class="card" data-tipo="lab">
-          <div>
-            <span class="etiqueta tag-lab">Laboratorio</span>
-            <h3>Determinación experimental de la aceleración gravitatoria</h3>
-            <p>Protocolo de laboratorio y tratamiento de incertidumbres en mediciones de tiempo.</p>
-          </div>
-          <a href="repartidos.html?bloque=Mec%C3%A1nica" class="btn">Ver en catálogo →</a>
-        </article>
-      </div>
-
-      <h2 class="unidad-titulo">3. Oscilaciones y Ondas Mecánicas</h2>
-      <div class="grid">
-        <article class="card" data-tipo="sim">
-          <div>
-            <span class="etiqueta tag-sim">Simulador</span>
-            <h3>Ondas mecánicas en una dimensión</h3>
-            <p>Propagación de pulsos y ondas armónicas en un medio unidimensional.</p>
-          </div>
-          <a href="https://eporleyuy-lgtm.github.io/simulador_ondas_1dimension/" target="_blank" class="btn btn-primario">Abrir simulador →</a>
-        </article>
-      </div>
-
     </section>
 
     <!-- ==========================================
-         PESTAÑA 2: ELECTROMAGNETISMO
+         2. ELECTROMAGNETISMO
          ========================================== -->
     <section id="tab-electro" class="panel">
-
-      <h2 class="unidad-titulo">1. Electrostática</h2>
-      <div class="grid">
-        <article class="card" data-tipo="sim">
+      <div class="division-box">
+        <div class="division-header">
           <div>
-            <span class="etiqueta tag-sim">Simulador</span>
-            <h3>Cargas eléctricas y Ley de Coulomb</h3>
-            <p>Modifica la magnitud y signo de las cargas puntuales para observar los vectores de fuerza eléctrica.</p>
+            <h2>Simuladores · Electromagnetismo</h2>
+            <p class="division-sub">Simulaciones sobre cargas, circuitos, campos, inducción y ondas electromagnéticas.</p>
           </div>
-          <a href="https://eporleyuy-lgtm.github.io/Cargas_y_Ley_de_Coulomb/" target="_blank" class="btn btn-primario">Abrir simulador →</a>
-        </article>
+          <a class="btn" href="repartidos.html?bloque=Electromagnetismo">Catálogo PDF de Electromagnetismo →</a>
+        </div>
 
-        <article class="card" data-tipo="sim">
-          <div>
-            <span class="etiqueta tag-sim">Simulador</span>
-            <h3>Líneas de campo eléctrico</h3>
-            <p>Visualización de la configuración espacial de las líneas de campo generadas por distribuciones de carga.</p>
-          </div>
-          <a href="https://eporleyuy-lgtm.github.io/lineas_de_campo_el-ctrico/" target="_blank" class="btn btn-primario">Abrir simulador →</a>
-        </article>
+        <h3 class="unidad-titulo">Electrostática y Circuitos</h3>
+        <div class="grid">
+          <article class="card">
+            <div>
+              <span class="etiqueta tag-sim">Simulador</span>
+              <h3>Cargas eléctricas y Ley de Coulomb</h3>
+              <p>Magnitud y signo de cargas puntuales y vectores de fuerza eléctrica.</p>
+            </div>
+            <a class="btn btn-primary" href="https://eporleyuy-lgtm.github.io/Cargas_y_Ley_de_Coulomb/" target="_blank" rel="noopener">Abrir simulador →</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="etiqueta tag-sim">Simulador</span>
+              <h3>Líneas de campo eléctrico</h3>
+              <p>Visualización espacial de líneas de campo generadas por distribuciones de carga.</p>
+            </div>
+            <a class="btn btn-primary" href="https://eporleyuy-lgtm.github.io/lineas_de_campo_el-ctrico/" target="_blank" rel="noopener">Abrir simulador →</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="etiqueta tag-sim">Simulador</span>
+              <h3>Laboratorio de Circuitos de Corriente Continua</h3>
+              <p>Análisis de circuitos eléctricos, diferencia de potencial (Volt) e intensidad (Ampere).</p>
+            </div>
+            <a class="btn btn-primary" href="https://eporleyuy-lgtm.github.io/Laboratorio_de_Circuitos_CC/" target="_blank" rel="noopener">Abrir simulador →</a>
+          </article>
+        </div>
+
+        <h3 class="unidad-titulo">Campo Magnético y Fuerza Magnética</h3>
+        <div class="grid">
+          <article class="card">
+            <div>
+              <span class="etiqueta tag-sim">Simulador</span>
+              <h3>Campo magnético de un imán</h3>
+              <p>Orientación y densidad de líneas de campo magnético alrededor de un imán.</p>
+            </div>
+            <a class="btn btn-primary" href="https://eporleyuy-lgtm.github.io/campomagneticoiman/" target="_blank" rel="noopener">Abrir simulador →</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="etiqueta tag-sim">Simulador</span>
+              <h3>Efecto Oersted</h3>
+              <p>Interacción magnética producida por una corriente eléctrica sobre una aguja imantada.</p>
+            </div>
+            <a class="btn btn-primary" href="https://eporleyuy-lgtm.github.io/Efecto_Oersted/" target="_blank" rel="noopener">Abrir simulador →</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="etiqueta tag-sim">Simulador</span>
+              <h3>Campo magnético de un conductor recto</h3>
+              <p>Dirección y sentido del vector campo magnético de un conductor rectilíneo.</p>
+            </div>
+            <a class="btn btn-primary" href="https://eporleyuy-lgtm.github.io/campo_magn-tico_conductor_recto/" target="_blank" rel="noopener">Abrir simulador →</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="etiqueta tag-sim">Simulador</span>
+              <h3>Fuerza magnética en un conductor recto</h3>
+              <p>Análisis vectorial de la fuerza sobre un conductor con corriente en un campo magnético.</p>
+            </div>
+            <a class="btn btn-primary" href="https://eporleyuy-lgtm.github.io/fuerza_magnetica_en_cond_recto/" target="_blank" rel="noopener">Abrir simulador →</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="etiqueta tag-sim">Simulador</span>
+              <h3>Carga en campo magnético</h3>
+              <p>Comportamiento dinámico de una carga que ingresa en una región con campo magnético.</p>
+            </div>
+            <a class="btn btn-primary" href="https://eporleyuy-lgtm.github.io/carga_en_campo_magnetico/" target="_blank" rel="noopener">Abrir simulador →</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="etiqueta tag-sim">Simulador</span>
+              <h3>Carga en campo magnético y regla de la mano derecha</h3>
+              <p>Sentido de la fuerza magnética según el signo de la carga y su velocidad.</p>
+            </div>
+            <a class="btn btn-primary" href="https://eporleyuy-lgtm.github.io/carga_en_campo_mag_y_regla_mano_derecha/" target="_blank" rel="noopener">Abrir simulador →</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="etiqueta tag-sim">Simulador</span>
+              <h3>Radio de giro de una carga en campo magnético</h3>
+              <p>Relación entre el radio de trayectoria, masa, rapidez e intensidad de campo (Tesla).</p>
+            </div>
+            <a class="btn btn-primary" href="https://eporleyuy-lgtm.github.io/radio_giro_carga_en_campo_magnetico/" target="_blank" rel="noopener">Abrir simulador →</a>
+          </article>
+        </div>
+
+        <h3 class="unidad-titulo">Inducción Electromagnética</h3>
+        <div class="grid">
+          <article class="card">
+            <div>
+              <span class="etiqueta tag-sim">Simulador</span>
+              <h3>Flujo magnético</h3>
+              <p>Visualización del flujo magnético (Weber) al variar área, campo o ángulo.</p>
+            </div>
+            <a class="btn btn-primary" href="https://eporleyuy-lgtm.github.io/flujomagnetico/" target="_blank" rel="noopener">Abrir simulador →</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="etiqueta tag-sim">Simulador</span>
+              <h3>Inducción electromagnética</h3>
+              <p>Generación de fuerza electromotriz inducida a partir de variaciones del flujo.</p>
+            </div>
+            <a class="btn btn-primary" href="https://eporleyuy-lgtm.github.io/Inducci-n_electromagn-tica/" target="_blank" rel="noopener">Abrir simulador →</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="etiqueta tag-sim">Simulador</span>
+              <h3>Inducción de Faraday-Lenz</h3>
+              <p>Magnitud de la fem inducida y sentido de la corriente al mover un imán y una espira.</p>
+            </div>
+            <a class="btn btn-primary" href="https://eporleyuy-lgtm.github.io/faraday-lenz/" target="_blank" rel="noopener">Abrir simulador →</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="etiqueta tag-sim">Simulador</span>
+              <h3>Ley de Lenz</h3>
+              <p>Oposición del campo magnético inducido frente al cambio de flujo que lo origina.</p>
+            </div>
+            <a class="btn btn-primary" href="https://eporleyuy-lgtm.github.io/Ley_de_Lenz/" target="_blank" rel="noopener">Abrir simulador →</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="etiqueta tag-sim">Simulador</span>
+              <h3>Oscilaciones de imán en espira</h3>
+              <p>Señal de tensión inducida alterna producida por un sistema oscilante imán-espira.</p>
+            </div>
+            <a class="btn btn-primary" href="https://eporleyuy-lgtm.github.io/OSCILACIONES-DE-IMAN-EN-ESPIRA/" target="_blank" rel="noopener">Abrir simulador →</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="etiqueta tag-sim">Simulador</span>
+              <h3>Generador eléctrico</h3>
+              <p>Conversión de energía mecánica de rotación en fuerza electromotriz alterna.</p>
+            </div>
+            <a class="btn btn-primary" href="https://eporleyuy-lgtm.github.io/Generador_el-ctrico/" target="_blank" rel="noopener">Abrir simulador →</a>
+          </article>
+        </div>
+
+        <h3 class="unidad-titulo">Ondas Electromagnéticas</h3>
+        <div class="grid">
+          <article class="card">
+            <div>
+              <span class="etiqueta tag-sim">Simulador</span>
+              <h3>Onda electromagnética I</h3>
+              <p>Propagación simultánea de campos eléctrico y magnético perpendiculares.</p>
+            </div>
+            <a class="btn btn-primary" href="https://eporleyuy-lgtm.github.io/onda_electromagn-tica1/" target="_blank" rel="noopener">Abrir simulador →</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="etiqueta tag-sim">Simulador</span>
+              <h3>Onda electromagnética II</h3>
+              <p>Longitud de onda, frecuencia y rapidez de propagación de una onda EM.</p>
+            </div>
+            <a class="btn btn-primary" href="https://eporleyuy-lgtm.github.io/ONDA_ELECTROMANG-TICA2/" target="_blank" rel="noopener">Abrir simulador →</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="etiqueta tag-sim">Simulador</span>
+              <h3>Onda electromagnética 3D</h3>
+              <p>Visualización tridimensional interactiva de una onda electromagnética.</p>
+            </div>
+            <a class="btn btn-primary" href="https://eporleyuy-lgtm.github.io/ondaelectro3d/" target="_blank" rel="noopener">Abrir simulador →</a>
+          </article>
+        </div>
       </div>
-
-      <h2 class="unidad-titulo">2. Corriente Continua y Circuitos Eléctricos</h2>
-      <div class="grid">
-        <article class="card" data-tipo="sim">
-          <div>
-            <span class="etiqueta tag-sim">Simulador</span>
-            <h3>Laboratorio de Circuitos de Corriente Continua</h3>
-            <p>Construcción y análisis de circuitos eléctricos sencillos, diferencia de potencial (Volt) e intensidad (Ampere).</p>
-          </div>
-          <a href="https://eporleyuy-lgtm.github.io/Laboratorio_de_Circuitos_CC/" target="_blank" class="btn btn-primario">Abrir simulador →</a>
-        </article>
-      </div>
-
-      <h2 class="unidad-titulo">3. Campo Magnético y Fuerza Magnética</h2>
-      <div class="grid">
-        <article class="card" data-tipo="sim">
-          <div>
-            <span class="etiqueta tag-sim">Simulador</span>
-            <h3>Campo magnético de un imán</h3>
-            <p>Exploración de la orientación y densidad de líneas de campo magnético alrededor de un imán.</p>
-          </div>
-          <a href="https://eporleyuy-lgtm.github.io/campomagneticoiman/" target="_blank" class="btn btn-primario">Abrir simulador →</a>
-        </article>
-
-        <article class="card" data-tipo="sim">
-          <div>
-            <span class="etiqueta tag-sim">Simulador</span>
-            <h3>Efecto Oersted</h3>
-            <p>Interacción magnética producida por una corriente eléctrica sobre una aguja imantada.</p>
-          </div>
-          <a href="https://eporleyuy-lgtm.github.io/Efecto_Oersted/" target="_blank" class="btn btn-primario">Abrir simulador →</a>
-        </article>
-
-        <article class="card" data-tipo="sim">
-          <div>
-            <span class="etiqueta tag-sim">Simulador</span>
-            <h3>Campo magnético de un conductor recto</h3>
-            <p>Dirección y sentido del vector campo magnético generado por una corriente rectilínea.</p>
-          </div>
-          <a href="https://eporleyuy-lgtm.github.io/campo_magn-tico_conductor_recto/" target="_blank" class="btn btn-primario">Abrir simulador →</a>
-        </article>
-
-        <article class="card" data-tipo="sim">
-          <div>
-            <span class="etiqueta tag-sim">Simulador</span>
-            <h3>Fuerza magnética en un conductor recto</h3>
-            <p>Análisis vectorial de la fuerza sobre un conductor con corriente inmerso en un campo magnético.</p>
-          </div>
-          <a href="https://eporleyuy-lgtm.github.io/fuerza_magnetica_en_cond_recto/" target="_blank" class="btn btn-primario">Abrir simulador →</a>
-        </article>
-
-        <article class="card" data-tipo="sim">
-          <div>
-            <span class="etiqueta tag-sim">Simulador</span>
-            <h3>Carga en campo magnético</h3>
-            <p>Comportamiento dinámico de una partícula cargada que ingresa en una región con campo magnético.</p>
-          </div>
-          <a href="https://eporleyuy-lgtm.github.io/carga_en_campo_magnetico/" target="_blank" class="btn btn-primario">Abrir simulador →</a>
-        </article>
-
-        <article class="card" data-tipo="sim">
-          <div>
-            <span class="etiqueta tag-sim">Simulador</span>
-            <h3>Carga en campo magnético y regla de la mano derecha</h3>
-            <p>Determinación espacial del sentido de la fuerza magnética según el signo de la carga y su velocidad.</p>
-          </div>
-          <a href="https://eporleyuy-lgtm.github.io/carga_en_campo_mag_y_regla_mano_derecha/" target="_blank" class="btn btn-primario">Abrir simulador →</a>
-        </article>
-
-        <article class="card" data-tipo="sim">
-          <div>
-            <span class="etiqueta tag-sim">Simulador</span>
-            <h3>Radio de giro de una carga en campo magnético</h3>
-            <p>Relación entre el radio de la trayectoria circular, la masa, la rapidez y la intensidad del campo (Tesla).</p>
-          </div>
-          <a href="https://eporleyuy-lgtm.github.io/radio_giro_carga_en_campo_magnetico/" target="_blank" class="btn btn-primario">Abrir simulador →</a>
-        </article>
-      </div>
-
-      <h2 class="unidad-titulo">4. Inducción Electromagnética</h2>
-      <div class="grid">
-        <article class="card" data-tipo="sim">
-          <div>
-            <span class="etiqueta tag-sim">Simulador</span>
-            <h3>Flujo magnético</h3>
-            <p>Cálculo y visualización del flujo magnético (Weber) al variar el área, el campo o el ángulo de orientación.</p>
-          </div>
-          <a href="https://eporleyuy-lgtm.github.io/flujomagnetico/" target="_blank" class="btn btn-primario">Abrir simulador →</a>
-        </article>
-
-        <article class="card" data-tipo="sim">
-          <div>
-            <span class="etiqueta tag-sim">Simulador</span>
-            <h3>Inducción electromagnética</h3>
-            <p>Generación de fuerza electromotriz inducida a partir de variaciones en el flujo magnético.</p>
-          </div>
-          <a href="https://eporleyuy-lgtm.github.io/Inducci-n_electromagn-tica/" target="_blank" class="btn btn-primario">Abrir simulador →</a>
-        </article>
-
-        <article class="card" data-tipo="sim">
-          <div>
-            <span class="etiqueta tag-sim">Simulador</span>
-            <h3>Inducción de Faraday-Lenz</h3>
-            <p>Magnitud de la fem inducida y sentido de la corriente al desplazar un imán respecto a una espira.</p>
-          </div>
-          <a href="https://eporleyuy-lgtm.github.io/faraday-lenz/" target="_blank" class="btn btn-primario">Abrir simulador →</a>
-        </article>
-
-        <article class="card" data-tipo="sim">
-          <div>
-            <span class="etiqueta tag-sim">Simulador</span>
-            <h3>Ley de Lenz</h3>
-            <p>Análisis de la oposición del campo magnético inducido frente al cambio de flujo que lo origina.</p>
-          </div>
-          <a href="https://eporleyuy-lgtm.github.io/Ley_de_Lenz/" target="_blank" class="btn btn-primario">Abrir simulador →</a>
-        </article>
-
-        <article class="card" data-tipo="sim">
-          <div>
-            <span class="etiqueta tag-sim">Simulador</span>
-            <h3>Oscilaciones de imán en espira</h3>
-            <p>Observación de la señal de tensión inducida alterna producida por un sistema oscilante imán-espira.</p>
-          </div>
-          <a href="https://eporleyuy-lgtm.github.io/OSCILACIONES-DE-IMAN-EN-ESPIRA/" target="_blank" class="btn btn-primario">Abrir simulador →</a>
-        </article>
-
-        <article class="card" data-tipo="sim">
-          <div>
-            <span class="etiqueta tag-sim">Simulador</span>
-            <h3>Generador eléctrico</h3>
-            <p>Conversión de energía mecánica de rotación en fuerza electromotriz alterna.</p>
-          </div>
-          <a href="https://eporleyuy-lgtm.github.io/Generador_el-ctrico/" target="_blank" class="btn btn-primario">Abrir simulador →</a>
-        </article>
-      </div>
-
-      <h2 class="unidad-titulo">5. Ondas Electromagnéticas</h2>
-      <div class="grid">
-        <article class="card" data-tipo="sim">
-          <div>
-            <span class="etiqueta tag-sim">Simulador</span>
-            <h3>Onda electromagnética I</h3>
-            <p>Representación de la propagación simultánea de los campos eléctrico y magnético perpendiculares.</p>
-          </div>
-          <a href="https://eporleyuy-lgtm.github.io/onda_electromagn-tica1/" target="_blank" class="btn btn-primario">Abrir simulador →</a>
-        </article>
-
-        <article class="card" data-tipo="sim">
-          <div>
-            <span class="etiqueta tag-sim">Simulador</span>
-            <h3>Onda electromagnética II</h3>
-            <p>Exploración de parámetros ondulatorios: longitud de onda, frecuencia y rapidez de propagación.</p>
-          </div>
-          <a href="https://eporleyuy-lgtm.github.io/ONDA_ELECTROMANG-TICA2/" target="_blank" class="btn btn-primario">Abrir simulador →</a>
-        </article>
-
-        <article class="card" data-tipo="sim">
-          <div>
-            <span class="etiqueta tag-sim">Simulador</span>
-            <h3>Onda electromagnética 3D</h3>
-            <p>Visualización tridimensional interactiva de una onda electromagnética plana polarizada.</p>
-          </div>
-          <a href="https://eporleyuy-lgtm.github.io/ondaelectro3d/" target="_blank" class="btn btn-primario">Abrir simulador →</a>
-        </article>
-      </div>
-
     </section>
 
     <!-- ==========================================
-         PESTAÑA 3: FÍSICA MODERNA
+         3. FÍSICA MODERNA
          ========================================== -->
     <section id="tab-moderna" class="panel">
-
-      <h2 class="unidad-titulo">1. Física Cuántica y Estructura Atómica</h2>
-      <div class="grid">
-        <article class="card" data-tipo="repartido">
+      <div class="division-box">
+        <div class="division-header">
           <div>
-            <span class="etiqueta tag-rep">Repartido</span>
-            <h3>Cuantización de la energía y Efecto Fotoeléctrico</h3>
-            <p>Hipótesis de Planck, modelo fotónico de Einstein y espectros atómicos.</p>
+            <h2>Simuladores y Herramientas · Física Moderna</h2>
+            <p class="division-sub">Herramientas interactivas de apoyo y cálculo científico.</p>
           </div>
-          <a href="repartidos.html?bloque=Moderna" class="btn">Ver en catálogo →</a>
-        </article>
-      </div>
+          <a class="btn" href="repartidos.html?bloque=Moderna">Catálogo PDF de Moderna →</a>
+        </div>
 
-      <h2 class="unidad-titulo">2. Relatividad y Física Nuclear</h2>
-      <div class="grid">
-        <article class="card" data-tipo="repartido">
-          <div>
-            <span class="etiqueta tag-rep">Repartido</span>
-            <h3>Postulados de la Relatividad Especial</h3>
-            <p>Dilatación del tiempo, contracción de la longitud y equivalencia masa-energía.</p>
-          </div>
-          <a href="repartidos.html?bloque=Moderna" class="btn">Ver en catálogo →</a>
-        </article>
+        <div class="grid">
+          <article class="card">
+            <div>
+              <span class="etiqueta tag-act">Actividad</span>
+              <h3>Uso de la Calculadora Científica</h3>
+              <p>Notación científica, potencias y manejo de unidades para cálculos físicos.</p>
+            </div>
+            <a class="btn btn-primary" href="https://eporleyuy-lgtm.github.io/Uso_Calculadora_Cient-fica/" target="_blank" rel="noopener">Abrir actividad →</a>
+          </article>
+        </div>
       </div>
-
     </section>
 
     <!-- ==========================================
-         HERRAMIENTAS TRANSVERSALES (VISIBLES SIEMPRE)
+         DOCENTE Y CONSULTA
          ========================================== -->
-    <section class="seccion-apoyo">
-      <h2 class="unidad-titulo">Herramientas de Apoyo</h2>
-      <div class="grid">
-        <article class="card" data-tipo="actividad">
-          <div>
-            <span class="etiqueta tag-act">Actividad</span>
-            <h3>Uso de la Calculadora Científica</h3>
-            <p>Guía práctica para notación científica, funciones trigonométricas, potencias y configuración de modos.</p>
-          </div>
-          <a href="https://eporleyuy-lgtm.github.io/Uso_Calculadora_Cient-fica/" target="_blank" class="btn btn-primario">Abrir actividad →</a>
-        </article>
-
-        <article class="card" data-tipo="repartido">
-          <div>
-            <span class="etiqueta tag-rep">Repartido</span>
-            <h3>Repartidos y Guías de Ejercicios</h3>
-            <p>Acceso centralizado a todos los PDF compilados en LaTeX, filtrables por bloque, tipo y tema.</p>
-          </div>
-          <a href="repartidos.html" class="btn">Abrir catálogo →</a>
-        </article>
+    <section class="docente-box" id="docente">
+      <div class="docente-grid">
+        <div class="docente-badge-box">
+          <div style="font-size: 1.8rem;">📐</div>
+          <strong>Prof. Ernesto Medeiros</strong>
+          <span>Docente de Física · Simuladores y guías experimentales</span>
+        </div>
+        <div>
+          <h2 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 0.5rem;">Sobre este espacio</h2>
+          <p style="color: var(--muted); font-size: 0.94rem;">
+            Este inicio reúne los <strong>simuladores interactivos</strong> por bloque temático. Los repartidos,
+            actividades y guías de laboratorio en PDF se consultan directamente en el <strong>Catálogo PDF</strong>.
+          </p>
+        </div>
       </div>
+    </section>
+
+    <section class="contact-box" id="consulta" style="margin-top: 2rem;">
+      <h2 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 0.35rem;">Formulario de consulta</h2>
+      <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 1.25rem;">
+        Indicá el área y el tema de tu consulta sobre simuladores, ejercicios o repartidos.
+      </p>
+
+      <form id="consultaForm">
+        <div class="form-row">
+          <div>
+            <label for="nombre">Nombre</label>
+            <input id="nombre" name="nombre" type="text" placeholder="Tu nombre" required />
+          </div>
+          <div>
+            <label for="correo">Correo electrónico</label>
+            <input id="correo" name="correo" type="email" placeholder="nombre@ejemplo.com" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label for="area">Área de Física</label>
+            <select id="area" name="area">
+              <option value="Mecánica">Mecánica</option>
+              <option value="Electromagnetismo">Electromagnetismo</option>
+              <option value="Física Moderna">Física Moderna</option>
+            </select>
+          </div>
+          <div>
+            <label for="asunto">Asunto</label>
+            <input id="asunto" name="asunto" type="text" placeholder="Ej.: Duda sobre ejercicio o simulador" required />
+          </div>
+        </div>
+
+        <div>
+          <label for="mensaje">Mensaje</label>
+          <textarea id="mensaje" name="mensaje" placeholder="Escribí tu consulta..." required></textarea>
+        </div>
+
+        <button class="btn btn-primary" type="submit">Preparar consulta</button>
+        <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+      </form>
     </section>
   </main>
 
   <footer>
-    Prof. Ernesto Medeiros — Simuladores y Recursos Didácticos de Física
+    Prof. Ernesto Medeiros · Simuladores y Materiales de Física
   </footer>
 
   <script>
-    const themeToggle = document.getElementById('themeToggle');
+    const themeToggle = document.getElementById("themeToggle");
 
     function aplicarTema(oscuro) {
-      document.body.classList.toggle('dark', oscuro);
+      document.body.classList.toggle("dark", oscuro);
       if (themeToggle) {
-        themeToggle.textContent = oscuro ? 'Modo claro' : 'Modo oscuro';
+        themeToggle.textContent = oscuro ? "Modo claro" : "Modo oscuro";
       }
     }
 
     function alternarTema() {
-      const seraOscuro = !document.body.classList.contains('dark');
-      localStorage.setItem('temaFisica', seraOscuro ? 'dark' : 'light');
+      const seraOscuro = !document.body.classList.contains("dark");
+      localStorage.setItem("temaFisica", seraOscuro ? "dark" : "light");
       aplicarTema(seraOscuro);
     }
 
-    function abrirTab(boton, idPanel) {
-      document.querySelectorAll('.panel').forEach(p => p.classList.remove('activo'));
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('activo'));
+    aplicarTema(localStorage.getItem("temaFisica") === "dark");
 
-      document.getElementById(idPanel).classList.add('activo');
-      boton.classList.add('activo');
+    function abrirTab(boton, idPanel, nombreBloque) {
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("activo"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("activo"));
 
-      const mapaBloques = {
-        'tab-mecanica': 'Mecánica',
-        'tab-electro': 'Electromagnetismo',
-        'tab-moderna': 'Moderna'
-      };
-      const enlaceRep = document.getElementById('enlace-repartidos');
-      if (enlaceRep && mapaBloques[idPanel]) {
-        enlaceRep.href = `repartidos.html?bloque=${encodeURIComponent(mapaBloques[idPanel])}`;
-      }
+      document.getElementById(idPanel).classList.add("activo");
+      boton.classList.add("activo");
 
-      reiniciarFiltros();
-    }
-
-    function filtrarRecursos(boton, tipo) {
-      document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('activo'));
-      boton.classList.add('activo');
-
-      const panelActivo = document.querySelector('.panel.activo');
-      const tarjetas = panelActivo.querySelectorAll('.card');
-
-      tarjetas.forEach(card => {
-        if (tipo === 'todos' || card.dataset.tipo === tipo) {
-          card.classList.remove('oculta');
-        } else {
-          card.classList.add('oculta');
-        }
+      const urlBloque = `repartidos.html?bloque=${encodeURIComponent(nombreBloque)}`;
+      ["hero-repartidos", "nav-repartidos"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = urlBloque;
       });
     }
 
-    function reiniciarFiltros() {
-      const botonesFiltro = document.querySelectorAll('.filtro-btn');
-      botonesFiltro.forEach((b, index) => {
-        b.classList.toggle('activo', index === 0);
-      });
-      document.querySelectorAll('.card').forEach(c => c.classList.remove('oculta'));
-    }
+    const consultaForm = document.getElementById("consultaForm");
+    const formStatus = document.getElementById("formStatus");
 
-    aplicarTema(localStorage.getItem('temaFisica') === 'dark');
+    consultaForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nombre = document.getElementById("nombre").value.trim();
+      const area = document.getElementById("area").value;
+      const asunto = document.getElementById("asunto").value.trim();
+      formStatus.textContent = `Consulta preparada para ${area} ("${asunto}") de ${nombre}.`;
+    });
   </script>
-
 </body>
 </html>
