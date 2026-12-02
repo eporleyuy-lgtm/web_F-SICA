@@ -864,7 +864,7 @@
         Indicá el área y el tema de tu consulta sobre simuladores, ejercicios o repartidos.
       </p>
 
-      <form id="consultaForm">
+      <form id="consultaForm" action="https://script.google.com/macros/s/AKfycbwrM-zZMbjarkpcX3b_rx-hD-WrzE8QosoftnLPgFV7k61mipD4KzqZOjwUpxt8pLUV/exec" method="POST">
         <div class="form-row">
           <div>
             <label for="nombre">Nombre</label>
@@ -872,7 +872,7 @@
           </div>
           <div>
             <label for="correo">Correo electrónico</label>
-            <input id="correo" name="correo" type="email" placeholder="nombre@ejemplo.com" required />
+            <input id="correo" name="email" type="email" placeholder="nombre@ejemplo.com" required />
           </div>
         </div>
 
@@ -896,7 +896,7 @@
           <textarea id="mensaje" name="mensaje" placeholder="Escribí tu consulta..." required></textarea>
         </div>
 
-        <button class="btn btn-primary" type="submit">Preparar consulta</button>
+        <button class="btn btn-primary" id="btnEnviar" type="submit">Enviar consulta</button>
         <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
       </form>
     </section>
@@ -942,13 +942,29 @@
 
     const consultaForm = document.getElementById("consultaForm");
     const formStatus = document.getElementById("formStatus");
+    const btnEnviar = document.getElementById("btnEnviar");
 
-    consultaForm.addEventListener("submit", (e) => {
+    consultaForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const nombre = document.getElementById("nombre").value.trim();
-      const area = document.getElementById("area").value;
-      const asunto = document.getElementById("asunto").value.trim();
-      formStatus.textContent = `Consulta preparada para ${area} ("${asunto}") de ${nombre}.`;
+      btnEnviar.disabled = true;
+      btnEnviar.textContent = "Enviando...";
+      formStatus.textContent = "";
+
+      try {
+        await fetch(consultaForm.action, {
+          method: "POST",
+          body: new FormData(consultaForm),
+          mode: "no-cors"
+        });
+
+        formStatus.textContent = "¡Consulta enviada! Quedó registrada y te responderé a la brevedad.";
+        consultaForm.reset();
+      } catch (error) {
+        formStatus.textContent = "Error de conexión al enviar el mensaje.";
+      } finally {
+        btnEnviar.disabled = false;
+        btnEnviar.textContent = "Enviar consulta";
+      }
     });
   </script>
 </body>
