@@ -455,7 +455,7 @@
     <header>
       <div>
         <h1>Repartidos y Guías de Física</h1>
-        <p>Materiales compilados en LaTeX alojados en Google Drive, organizados por gran bloque temático.</p>
+        <p>Materiales compilados en LaTeX alojados en Google Drive, organizados por bloque temático.</p>
       </div>
       <div class="header-actions">
         <a class="btn" href="index.html">← Simuladores</a>
@@ -469,7 +469,7 @@
           <span class="bloque-tab-title">1. Mecánica</span>
           <span class="bloque-count" id="count-Mecánica">0</span>
         </div>
-        <div class="bloque-tab-sub">Cinemática, Dinámica, Trabajo y Energía</div>
+        <div class="bloque-tab-sub">Cinemática, Dinámica, Energía y Ondas Mecánicas</div>
       </button>
 
       <button class="bloque-tab" data-bloque="Electromagnetismo" type="button">
@@ -477,7 +477,7 @@
           <span class="bloque-tab-title">2. Electromagnetismo</span>
           <span class="bloque-count" id="count-Electromagnetismo">0</span>
         </div>
-        <div class="bloque-tab-sub">Electrostática, Circuitos, Campos e Inducción</div>
+        <div class="bloque-tab-sub">Electrostática, Campos, Inducción, Ondas EM y Óptica</div>
       </button>
 
       <button class="bloque-tab" data-bloque="Moderna" type="button">
@@ -528,68 +528,210 @@
   </div>
 
   <script>
-    // Reemplaza cada `driveId` con el ID real del archivo PDF en tu Google Drive.
-    // Ejemplo de enlace en Drive: https://drive.google.com/file/d/ID_AQUI/view?usp=sharing
     const REPARTIDOS = [
-      // --- MECÁNICA ---
+      // --- 1. MECÁNICA ---
       {
         id: "mec-01",
         bloque: "Mecánica",
-        tema: "Cinemática",
-        tipo: "Teórico",
-        titulo: "Vectores, posición, desplazamiento y velocidad",
-        resumen: "Representación vectorial, diferencia entre dirección y sentido, y gráficos en función del tiempo.",
-        driveId: ""
+        tema: "Herramientas Matemáticas",
+        tipo: "Práctico",
+        titulo: "Potencias de base diez y notación científica",
+        resumen: "Conversión a notación científica y decimal, uso de prefijos del SI y operaciones básicas aplicadas a magnitudes físicas.",
+        driveId: "1m6ka_ZuLmrWO3HrfgOKhRiCihfM18Td3"
       },
       {
         id: "mec-02",
         bloque: "Mecánica",
-        tema: "Dinámica",
+        tema: "Vectores",
         tipo: "Práctico",
-        titulo: "Leyes de Newton y diagramas de cuerpo libre",
-        resumen: "Problemas de equilibrio, plano inclinado y sistemas acoplados expresados en Newton.",
-        driveId: ""
+        titulo: "Componentes de un vector y trigonometría",
+        resumen: "Ficha de trabajo con la regla del cateto adyacente y opuesto respecto a los ejes horizontal y vertical y ejercicios de descomposición.",
+        driveId: "1GSku5V6uv5ZKopeEgBh5D7BJJ33hl7Zt"
       },
       {
         id: "mec-03",
         bloque: "Mecánica",
-        tema: "Trabajo y Energía",
+        tema: "Cinemática",
         tipo: "Laboratorio",
-        titulo: "Conservación de la energía mecánica en caída libre",
-        resumen: "Guía experimental para registrar alturas y tiempos y analizar transformaciones energéticas.",
-        driveId: ""
+        titulo: "Guía de laboratorio virtual: MRUA y modelización v = f(t)",
+        resumen: "Toma de datos en simulador, ajuste lineal en Hoja de Cálculo de Google, interpretación de la pendiente y cambio de sentido.",
+        driveId: "167TQMkUgtBXDLDhsVNTmdQlvg_B1Ihq_"
+      },
+      {
+        id: "mec-04",
+        bloque: "Mecánica",
+        tema: "Cinemática",
+        tipo: "Práctico",
+        titulo: "Cinemática intermedia: MRUA, caída libre y tiro vertical",
+        resumen: "Problemas de frenado, persecución, lectura de tablas y gráficas y(t) y v(t) para movimientos rectilíneos y verticales.",
+        driveId: "1WHP_0LB6zSzkMTrUF5tLSg9nZx2QdBka"
+      },
+      {
+        id: "mec-05",
+        bloque: "Mecánica",
+        tema: "Cinemática",
+        tipo: "Laboratorio",
+        titulo: "Guía experimental: Caída libre",
+        resumen: "Estudio de y(t) y v(t) en simulador con ajuste polinómico de grado 2 y lineal en Google Sheets para estimar g.",
+        driveId: "1feMb8DBDevVYbeUZ3vjVRwCPRRaXsdm1"
+      },
+      {
+        id: "mec-06",
+        bloque: "Mecánica",
+        tema: "Cinemática",
+        tipo: "Práctico",
+        titulo: "Repartido de ejercicios: Caída libre y tiro vertical",
+        resumen: "Problemas con esquemas vectoriales, cálculo de altura máxima, tiempo de reacción con regla y encuentro de móviles.",
+        driveId: "1ai_v3zn-4KStwnhM31WNcu6Bw0_-c8VF"
+      },
+      {
+        id: "mec-07",
+        bloque: "Mecánica",
+        tema: "Dinámica",
+        tipo: "Práctico",
+        titulo: "Desafíos de inercia: Analizando el movimiento en la vida real",
+        resumen: "Seis situaciones cotidianas y espaciales (frenado, boleadora, sondas Voyager, tropiezos) para argumentar con el Principio de Inercia.",
+        driveId: "1v43_fBGPi7WW_Bw4mx7_RP76QJ3WjZLK"
+      },
+      {
+        id: "mec-08",
+        bloque: "Mecánica",
+        tema: "Dinámica",
+        tipo: "Práctico",
+        titulo: "Diagramas de cuerpo libre (Turno Nocturno)",
+        resumen: "Representación de fuerzas en situaciones de equilibrio y contacto: plano inclinado, paredes, cuerdas y rozamiento.",
+        driveId: "18yVFhCR_Qc5YzVZBYumGt-UuqMK24RVy"
+      },
+      {
+        id: "mec-09",
+        bloque: "Mecánica",
+        tema: "Trabajo y Energía",
+        tipo: "Práctico",
+        titulo: "Fuerza, desplazamiento y trabajo mecánico",
+        resumen: "Cálculo del trabajo de fuerzas constantes (aplicada, peso, normal y fricción) según el ángulo con el desplazamiento.",
+        driveId: "1sH66TvcpkOrjYnndu5FKoEoND3Mu2uZu"
+      },
+      {
+        id: "mec-10",
+        bloque: "Mecánica",
+        tema: "Trabajo y Energía",
+        tipo: "Teórico",
+        titulo: "Energía mecánica y principio de conservación de la energía",
+        resumen: "Fuerzas conservativas y no conservativas, energía cinética, potencial gravitatoria y elástica, y conservación de la energía mecánica.",
+        driveId: "1dPauQJaJhMJCivCIW3Le1AZoXpszBDq0"
+      },
+      {
+        id: "mec-11",
+        bloque: "Mecánica",
+        tema: "Ondas Mecánicas",
+        tipo: "Práctico",
+        titulo: "Clasificación y propiedades de las ondas",
+        resumen: "Criterios de clasificación (naturaleza, dimensión, vibración) y determinación gráfica de amplitud, longitud de onda, período y frecuencia.",
+        driveId: "1u7ZOKavl4c17CH24KenNkYRXWPUItCUx"
       },
 
-      // --- ELECTROMAGNETISMO ---
+      // --- 2. ELECTROMAGNETISMO ---
       {
         id: "em-01",
         bloque: "Electromagnetismo",
         tema: "Electrostática",
-        tipo: "Teórico",
-        titulo: "Carga eléctrica, ley de Coulomb y campo eléctrico",
-        resumen: "Interacción entre cargas puntuales, líneas de campo y potencial eléctrico en Volt.",
-        driveId: ""
+        tipo: "Práctico",
+        titulo: "Concepto de campo eléctrico y líneas de campo",
+        resumen: "Cuestionario teórico, trazado de líneas de campo, superposición vectorial y deducción desde la ley de Coulomb.",
+        driveId: "1iLqjDRHxohSpwLofSVp-EOR_osWDANs8"
       },
       {
         id: "em-02",
         bloque: "Electromagnetismo",
-        tema: "Inducción Electromagnética",
-        tipo: "Laboratorio",
-        titulo: "Flujo magnético y ley de Faraday-Lenz con espira",
-        resumen: "Actividad vinculada al simulador de espira e imán para analizar variación de flujo y FEM inducida.",
-        driveId: ""
+        tema: "Campo Magnético",
+        tipo: "Práctico",
+        titulo: "Fuerza magnética sobre cargas en movimiento",
+        resumen: "Aplicación de la regla de la mano derecha para cargas positivas y negativas y cálculo cuantitativo con F = |q|·v·B.",
+        driveId: "1xCljdrCAZbCxyCeWz0QfgiaRJ91RS5PX"
       },
       {
         id: "em-03",
         bloque: "Electromagnetismo",
-        tema: "Circuitos de Corriente Continua",
+        tema: "Campo Magnético",
         tipo: "Práctico",
-        titulo: "Ley de Ohm, asociaciones y balance energético",
-        resumen: "Resolución de redes resistivas simples, lectura de tensión e intensidad y potencia disipada.",
-        driveId: ""
+        titulo: "Campo magnético generado por corriente en conductor recto",
+        resumen: "Cuestionario conceptual y problemas de superposición vectorial de campos magnéticos producidos por conductores rectilíneos.",
+        driveId: "1tFUT32PXYxmWxV4mIhnZuiCp6D9NqZ4v"
+      },
+      {
+        id: "em-04",
+        bloque: "Electromagnetismo",
+        tema: "Ley de Ampère",
+        tipo: "Práctico",
+        titulo: "Repartido de ejercicios: Circulación magnética y Ley de Ampère",
+        resumen: "Cálculo de circulación en curvas cerradas, campo de conductores rectos y aplicaciones en magnetoencefalografía y marcapasos.",
+        driveId: "1C4ayL2Eot9-6S_eFDZizg859xZqDKd8m"
+      },
+      {
+        id: "em-05",
+        bloque: "Electromagnetismo",
+        tema: "Inducción Electromagnética",
+        tipo: "Laboratorio",
+        titulo: "De la FEM química a la inducción electromagnética",
+        resumen: "Hoja de trabajo indagatoria con simulador de pila y espira para explorar flujo magnético y ley de Faraday-Lenz.",
+        driveId: "1GfMdoKd5ud_SA_or23LVYxJa9GB_JqSX"
+      },
+      {
+        id: "em-06",
+        bloque: "Electromagnetismo",
+        tema: "Inducción Electromagnética",
+        tipo: "Laboratorio",
+        titulo: "Laboratorio virtual: Inducción electromagnética (Cap. 20)",
+        resumen: "Exploración cualitativa y cuantitativa del número de espiras, variación de flujo y regla de la mano derecha para corriente inducida.",
+        driveId: "1gqq_UDccRgOKqMvy3gZT89IX3GokTnWw"
+      },
+      {
+        id: "em-07",
+        bloque: "Electromagnetismo",
+        tema: "Inducción Electromagnética",
+        tipo: "Laboratorio",
+        titulo: "Estudio temporal de la señal de FEM inducida",
+        resumen: "Muestreo temporal en CSV y análisis gráfico en Google Sheets para comparar periodo, frecuencia y amplitud en paso suave y enérgico.",
+        driveId: "1_htB1PR1YhhaJj6EqEd2jh_UFudZ58Gb"
+      },
+      {
+        id: "em-08",
+        bloque: "Electromagnetismo",
+        tema: "Inducción Electromagnética",
+        tipo: "Laboratorio",
+        titulo: "Modelización de la FEM en un generador",
+        resumen: "Guía experimental virtual 3D para exportar datos de rotación de espira y validar la función sinusoidal ε(t) en planilla de cálculo.",
+        driveId: "1tWE8NEt0Qv1T4TpJm-t21sn4TQnO3kFI"
+      },
+      {
+        id: "em-09",
+        bloque: "Electromagnetismo",
+        tema: "Inducción Electromagnética",
+        tipo: "Práctico",
+        titulo: "Repartido de ejercicios: Flujo magnético y Ley de Faraday",
+        resumen: "Problemas de flujo en espiras y superficies inclinadas, caída de imanes en tubos conductores, generadores y contrafem.",
+        driveId: "1AT7keRF8sOAqqaFDbYKeXYQvZVxe6jn8"
+      },
+      {
+        id: "em-10",
+        bloque: "Electromagnetismo",
+        tema: "Ondas Electromagnéticas",
+        tipo: "Práctico",
+        titulo: "Ondas electromagnéticas: Ecuaciones, gráficas y mano derecha",
+        resumen: "Lectura espacial y temporal de E(x,t) y B(x,t), sentido de propagación, geometría 3D de ejes y fuentes de emisión.",
+        driveId: "1jW7BGi2qTCC6_DfB6yibVTKOrWbKIRp1"
+      },
+      {
+        id: "em-11",
+        bloque: "Electromagnetismo",
+        tema: "Óptica Ondulatoria",
+        tipo: "Teórico",
+        titulo: "Interferencia y difracción de la luz: De Young a las redes",
+        resumen: "Marco teórico y matemático de la doble rendija de Young, rendija única y redes de difracción para determinar longitud de onda.",
+        driveId: "1FOgXZJw1VhQtrOa6CMEEhG7wEhG6QFla"
       },
 
-      // --- FÍSICA MODERNA ---
+      // --- 3. FÍSICA MODERNA ---
       {
         id: "mod-01",
         bloque: "Moderna",
@@ -783,6 +925,15 @@
       const esOscuro = document.body.classList.contains("dark");
       themeToggle.textContent = esOscuro ? "Modo claro" : "Modo oscuro";
     });
+
+    const params = new URLSearchParams(window.location.search);
+    const bloqueParam = params.get("bloque");
+    if (["Mecánica", "Electromagnetismo", "Moderna"].includes(bloqueParam)) {
+      estado.bloque = bloqueParam;
+      document.querySelectorAll(".bloque-tab").forEach((b) => {
+        b.classList.toggle("active", b.dataset.bloque === bloqueParam);
+      });
+    }
 
     actualizarContadoresBloques();
     renderCatalogo();
