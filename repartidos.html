@@ -15,12 +15,20 @@
       --accent: #1d4ed8;
       --accent-hover: #1e40af;
       --accent-soft: rgba(29, 78, 216, 0.10);
+
       --tag-teorico-bg: #dbeafe;
       --tag-teorico-fg: #1e40af;
-      --tag-practico-bg: #fef3c7;
-      --tag-practico-fg: #92400e;
+      --tag-actividad-bg: #f3e8ff;
+      --tag-actividad-fg: #6b21a8;
+      --tag-repartido-bg: #fef3c7;
+      --tag-repartido-fg: #92400e;
       --tag-lab-bg: #dcfce7;
       --tag-lab-fg: #166534;
+      --tag-eval-bg: #fee2e2;
+      --tag-eval-fg: #991b1b;
+      --tag-sol-bg: #e0f2fe;
+      --tag-sol-fg: #075985;
+
       --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
     }
 
@@ -34,12 +42,20 @@
       --accent: #3b82f6;
       --accent-hover: #2563eb;
       --accent-soft: rgba(59, 130, 246, 0.16);
+
       --tag-teorico-bg: rgba(59, 130, 246, 0.20);
       --tag-teorico-fg: #93c5fd;
-      --tag-practico-bg: rgba(245, 158, 11, 0.20);
-      --tag-practico-fg: #fcd34d;
+      --tag-actividad-bg: rgba(168, 85, 247, 0.20);
+      --tag-actividad-fg: #d8b4fe;
+      --tag-repartido-bg: rgba(245, 158, 11, 0.20);
+      --tag-repartido-fg: #fcd34d;
       --tag-lab-bg: rgba(16, 185, 129, 0.20);
       --tag-lab-fg: #6ee7b7;
+      --tag-eval-bg: rgba(239, 68, 68, 0.20);
+      --tag-eval-fg: #fca5a5;
+      --tag-sol-bg: rgba(14, 165, 233, 0.20);
+      --tag-sol-fg: #7dd3fc;
+
       --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
     }
 
@@ -292,15 +308,20 @@
     }
 
     .badge {
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       font-weight: 700;
       padding: 3px 9px;
       border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
     }
 
     .badge-teórico { background: var(--tag-teorico-bg); color: var(--tag-teorico-fg); }
-    .badge-práctico { background: var(--tag-practico-bg); color: var(--tag-practico-fg); }
+    .badge-actividad { background: var(--tag-actividad-bg); color: var(--tag-actividad-fg); }
+    .badge-repartido { background: var(--tag-repartido-bg); color: var(--tag-repartido-fg); }
     .badge-laboratorio { background: var(--tag-lab-bg); color: var(--tag-lab-fg); }
+    .badge-evaluación { background: var(--tag-eval-bg); color: var(--tag-eval-fg); }
+    .badge-solucionario { background: var(--tag-sol-bg); color: var(--tag-sol-fg); }
 
     .card h2 {
       font-size: 1.08rem;
@@ -494,8 +515,11 @@
         <span class="filter-label">Tipo:</span>
         <button class="pill active" data-tipo="Todos" type="button">Todos</button>
         <button class="pill" data-tipo="Teórico" type="button">Teórico</button>
-        <button class="pill" data-tipo="Práctico" type="button">Práctico</button>
+        <button class="pill" data-tipo="Actividad" type="button">Actividad</button>
+        <button class="pill" data-tipo="Repartido" type="button">Repartido</button>
         <button class="pill" data-tipo="Laboratorio" type="button">Laboratorio</button>
+        <button class="pill" data-tipo="Evaluación" type="button">Evaluación</button>
+        <button class="pill" data-tipo="Solucionario" type="button">Solucionario</button>
       </div>
 
       <input
@@ -534,7 +558,7 @@
         id: "mec-01",
         bloque: "Mecánica",
         tema: "Herramientas Matemáticas",
-        tipo: "Práctico",
+        tipo: "Repartido",
         titulo: "Potencias de base diez y notación científica",
         resumen: "Conversión a notación científica y decimal, uso de prefijos del SI y operaciones básicas aplicadas a magnitudes físicas.",
         driveId: "1m6ka_ZuLmrWO3HrfgOKhRiCihfM18Td3"
@@ -543,7 +567,7 @@
         id: "mec-02",
         bloque: "Mecánica",
         tema: "Vectores",
-        tipo: "Práctico",
+        tipo: "Actividad",
         titulo: "Componentes de un vector y trigonometría",
         resumen: "Ficha de trabajo con la regla del cateto adyacente y opuesto respecto a los ejes horizontal y vertical y ejercicios de descomposición.",
         driveId: "1GSku5V6uv5ZKopeEgBh5D7BJJ33hl7Zt"
@@ -561,7 +585,7 @@
         id: "mec-04",
         bloque: "Mecánica",
         tema: "Cinemática",
-        tipo: "Práctico",
+        tipo: "Repartido",
         titulo: "Cinemática intermedia: MRUA, caída libre y tiro vertical",
         resumen: "Problemas de frenado, persecución, lectura de tablas y gráficas y(t) y v(t) para movimientos rectilíneos y verticales.",
         driveId: "1WHP_0LB6zSzkMTrUF5tLSg9nZx2QdBka"
@@ -579,7 +603,7 @@
         id: "mec-06",
         bloque: "Mecánica",
         tema: "Cinemática",
-        tipo: "Práctico",
+        tipo: "Repartido",
         titulo: "Repartido de ejercicios: Caída libre y tiro vertical",
         resumen: "Problemas con esquemas vectoriales, cálculo de altura máxima, tiempo de reacción con regla y encuentro de móviles.",
         driveId: "1ai_v3zn-4KStwnhM31WNcu6Bw0_-c8VF"
@@ -588,7 +612,7 @@
         id: "mec-07",
         bloque: "Mecánica",
         tema: "Dinámica",
-        tipo: "Práctico",
+        tipo: "Actividad",
         titulo: "Desafíos de inercia: Analizando el movimiento en la vida real",
         resumen: "Seis situaciones cotidianas y espaciales (frenado, boleadora, sondas Voyager, tropiezos) para argumentar con el Principio de Inercia.",
         driveId: "1v43_fBGPi7WW_Bw4mx7_RP76QJ3WjZLK"
@@ -597,7 +621,7 @@
         id: "mec-08",
         bloque: "Mecánica",
         tema: "Dinámica",
-        tipo: "Práctico",
+        tipo: "Actividad",
         titulo: "Diagramas de cuerpo libre (Turno Nocturno)",
         resumen: "Representación de fuerzas en situaciones de equilibrio y contacto: plano inclinado, paredes, cuerdas y rozamiento.",
         driveId: "18yVFhCR_Qc5YzVZBYumGt-UuqMK24RVy"
@@ -606,7 +630,7 @@
         id: "mec-09",
         bloque: "Mecánica",
         tema: "Trabajo y Energía",
-        tipo: "Práctico",
+        tipo: "Repartido",
         titulo: "Fuerza, desplazamiento y trabajo mecánico",
         resumen: "Cálculo del trabajo de fuerzas constantes (aplicada, peso, normal y fricción) según el ángulo con el desplazamiento.",
         driveId: "1sH66TvcpkOrjYnndu5FKoEoND3Mu2uZu"
@@ -624,7 +648,7 @@
         id: "mec-11",
         bloque: "Mecánica",
         tema: "Ondas Mecánicas",
-        tipo: "Práctico",
+        tipo: "Repartido",
         titulo: "Clasificación y propiedades de las ondas",
         resumen: "Criterios de clasificación (naturaleza, dimensión, vibración) y determinación gráfica de amplitud, longitud de onda, período y frecuencia.",
         driveId: "1u7ZOKavl4c17CH24KenNkYRXWPUItCUx"
@@ -635,7 +659,7 @@
         id: "em-01",
         bloque: "Electromagnetismo",
         tema: "Electrostática",
-        tipo: "Práctico",
+        tipo: "Actividad",
         titulo: "Concepto de campo eléctrico y líneas de campo",
         resumen: "Cuestionario teórico, trazado de líneas de campo, superposición vectorial y deducción desde la ley de Coulomb.",
         driveId: "1iLqjDRHxohSpwLofSVp-EOR_osWDANs8"
@@ -644,7 +668,7 @@
         id: "em-02",
         bloque: "Electromagnetismo",
         tema: "Campo Magnético",
-        tipo: "Práctico",
+        tipo: "Repartido",
         titulo: "Fuerza magnética sobre cargas en movimiento",
         resumen: "Aplicación de la regla de la mano derecha para cargas positivas y negativas y cálculo cuantitativo con F = |q|·v·B.",
         driveId: "1xCljdrCAZbCxyCeWz0QfgiaRJ91RS5PX"
@@ -653,7 +677,7 @@
         id: "em-03",
         bloque: "Electromagnetismo",
         tema: "Campo Magnético",
-        tipo: "Práctico",
+        tipo: "Repartido",
         titulo: "Campo magnético generado por corriente en conductor recto",
         resumen: "Cuestionario conceptual y problemas de superposición vectorial de campos magnéticos producidos por conductores rectilíneos.",
         driveId: "1tFUT32PXYxmWxV4mIhnZuiCp6D9NqZ4v"
@@ -662,7 +686,7 @@
         id: "em-04",
         bloque: "Electromagnetismo",
         tema: "Ley de Ampère",
-        tipo: "Práctico",
+        tipo: "Repartido",
         titulo: "Repartido de ejercicios: Circulación magnética y Ley de Ampère",
         resumen: "Cálculo de circulación en curvas cerradas, campo de conductores rectos y aplicaciones en magnetoencefalografía y marcapasos.",
         driveId: "1C4ayL2Eot9-6S_eFDZizg859xZqDKd8m"
@@ -671,7 +695,7 @@
         id: "em-05",
         bloque: "Electromagnetismo",
         tema: "Inducción Electromagnética",
-        tipo: "Laboratorio",
+        tipo: "Actividad",
         titulo: "De la FEM química a la inducción electromagnética",
         resumen: "Hoja de trabajo indagatoria con simulador de pila y espira para explorar flujo magnético y ley de Faraday-Lenz.",
         driveId: "1GfMdoKd5ud_SA_or23LVYxJa9GB_JqSX"
@@ -707,7 +731,7 @@
         id: "em-09",
         bloque: "Electromagnetismo",
         tema: "Inducción Electromagnética",
-        tipo: "Práctico",
+        tipo: "Repartido",
         titulo: "Repartido de ejercicios: Flujo magnético y Ley de Faraday",
         resumen: "Problemas de flujo en espiras y superficies inclinadas, caída de imanes en tubos conductores, generadores y contrafem.",
         driveId: "1AT7keRF8sOAqqaFDbYKeXYQvZVxe6jn8"
@@ -716,7 +740,7 @@
         id: "em-10",
         bloque: "Electromagnetismo",
         tema: "Ondas Electromagnéticas",
-        tipo: "Práctico",
+        tipo: "Repartido",
         titulo: "Ondas electromagnéticas: Ecuaciones, gráficas y mano derecha",
         resumen: "Lectura espacial y temporal de E(x,t) y B(x,t), sentido de propagación, geometría 3D de ejes y fuentes de emisión.",
         driveId: "1jW7BGi2qTCC6_DfB6yibVTKOrWbKIRp1"
@@ -745,7 +769,7 @@
         id: "mod-02",
         bloque: "Moderna",
         tema: "Efecto Fotoeléctrico",
-        tipo: "Práctico",
+        tipo: "Repartido",
         titulo: "Función trabajo, frecuencia umbral y potencial de frenado",
         resumen: "Ejercicios de interpretación gráfica y cálculo energético a partir de longitudes de onda.",
         driveId: ""
@@ -811,7 +835,7 @@
       });
 
       if (filtrados.length === 0) {
-        catalogGrid.innerHTML = `<div class="empty">No hay repartidos que coincidan con el filtro en este bloque.</div>`;
+        catalogGrid.innerHTML = `<div class="empty">No hay materiales que coincidan con el filtro en este bloque.</div>`;
         return;
       }
 
